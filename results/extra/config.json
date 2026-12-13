@@ -1,0 +1,65 @@
+{
+  "seed": 42,
+  "datasets": [
+    "DD",
+    "OVCAR-8H"
+  ],
+  "models": [
+    "mean_pool",
+    "diff_pool",
+    "mincut_pool"
+  ],
+  "max_nodes": 80,
+  "max_graphs": 60,
+  "batch_size": 8,
+  "target_epochs": 5,
+  "attack_epochs": 12,
+  "subgraph_epochs": 3,
+  "recon_epochs": 12,
+  "utility_epochs": 12,
+  "target_ratio": 0.4,
+  "shadow_ratio": 0.2,
+  "attack_train_ratio": 0.2,
+  "use_shadow": true,
+  "use_aux_loss": true,
+  "property_bins": [
+    4
+  ],
+  "demo_bins": 4,
+  "subgraph_methods": [
+    "random_walk"
+  ],
+  "subgraph_node_ratio": 0.5,
+  "recon_max_nodes": 40,
+  "recon_max_graphs": 20,
+  "run_subgraph": true,
+  "run_recon": true,
+  "run_defense": true,
+  "defense_subgraph_models": [],
+  "defense_subgraph_grid": [],
+  "utility_budgets": [
+    0.9,
+    0.8
+  ],
+  "laplace_absolute_scales": [
+    0.0,
+    1.0,
+    5.0,
+    10.0
+  ],
+  "noise_multipliers": [
+    0.5,
+    1.0
+  ],
+  "pca_components": [
+    32,
+    8
+  ],
+  "quant_bits": [
+    4,
+    1
+  ],
+  "hidden_channels": 64,
+  "num_threads": 4,
+  "notes": "DD keeps graphs with at most 80 nodes, which is a small-graph slice of DD rather than the full TU set. OVCAR-8H is stratified across its two labels because a uniform draw of this size collapses to the majority label. Node features are truncated to 65 columns, as in the reference loader."
+}

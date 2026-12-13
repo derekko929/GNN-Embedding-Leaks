@@ -1,0 +1,73 @@
+{
+  "4": {
+    "num_classes": 4,
+    "accuracy": {
+      "num_nodes": 0.0,
+      "num_edges": 0.0,
+      "density": 0.08333333333333333,
+      "diameter": 0.25,
+      "radius": 0.5833333333333334
+    },
+    "baseline": {
+      "num_nodes": {
+        "majority": 0.5,
+        "repository_mean_bucket": 0.0,
+        "repository_mean_bucket_train_denominator": 0.0
+      },
+      "num_edges": {
+        "majority": 0.5,
+        "repository_mean_bucket": 0.0,
+        "repository_mean_bucket_train_denominator": 0.0
+      },
+      "density": {
+        "majority": 0.16666666666666666,
+        "repository_mean_bucket": 0.0,
+        "repository_mean_bucket_train_denominator": 0.0
+      },
+      "diameter": {
+        "majority": 0.25,
+        "repository_mean_bucket": 0.08333333333333333,
+        "repository_mean_bucket_train_denominator": 0.08333333333333333
+      },
+      "radius": {
+        "majority": 0.5833333333333334,
+        "repository_mean_bucket": 0.16666666666666666,
+        "repository_mean_bucket_train_denominator": 0.16666666666666666
+      }
+    },
+    "bins": {
+      "num_nodes": [
+        53.0,
+        62.0,
+        65.0
+      ],
+      "num_edges": [
+        116.0,
+        129.0,
+        155.0
+      ],
+      "density": [
+        0.0711864406779661,
+        0.07936507936507936,
+        0.1066066066066066
+      ],
+      "diameter": [
+        8.0,
+        12.0,
+        14.0
+      ],
+      "radius": [
+        6.0,
+        6.0,
+        8.0
+      ]
+    },
+    "properties": [
+      "num_nodes",
+      "num_edges",
+      "density",
+      "diameter",
+      "radius"
+    ]
+  }
+}

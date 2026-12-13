@@ -1,0 +1,258 @@
+device=cpu seed=42
+=== dataset DD ===
+FAILED DD: attack split is too small; lower the other ratios
+=== dataset OVCAR-8H ===
+  graphs=50 features=65 classes=1 splits={'target': 20, 'shadow': 10, 'attack_train': 10, 'attack_test': 10}
+  computing graph properties
+--- OVCAR-8H / mean_pool ---
+  epoch 1/5 loss=0.0000 test_acc=1.000
+  epoch 5/5 loss=0.0000 test_acc=1.000
+  saved target.pt test_acc=1.000
+  epoch 1/5 loss=0.0000 test_acc=1.000
+  epoch 5/5 loss=0.0000 test_acc=1.000
+  saved shadow.pt test_acc=1.000
+  embeddings target_test=(10, 192) dim=192
+  property inference bins=4
+    acc={'num_nodes': 0.4, 'num_edges': 0.4, 'density': 0.7, 'diameter': 0.2, 'radius': 0.2}
+  subgraph inference random_walk
+    auc=0.600 acc=0.500
+  reconstruction skipped: not enough graphs under recon_max_nodes
+  defenses
+    none 0.0: utility=1.000 aware=0.380 unaware=0.380
+    laplace_absolute 0.0: utility=1.000 aware=0.380 unaware=0.380
+    laplace_absolute 1.0: utility=1.000 aware=0.320 unaware=0.380
+    laplace_absolute 5.0: utility=1.000 aware=0.360 unaware=0.340
+    laplace_absolute 10.0: utility=1.000 aware=0.220 unaware=0.320
+    laplace 0.5: utility=1.000 aware=0.400 unaware=0.340
+    gaussian 0.5: utility=1.000 aware=0.360 unaware=0.340
+    laplace 1.0: utility=1.000 aware=0.380 unaware=0.300
+    gaussian 1.0: utility=1.000 aware=0.340 unaware=0.260
+    pca 32: utility=1.000 aware=0.340 unaware=0.380
+    pca 8: utility=1.000 aware=0.340 unaware=0.380
+    quantize 4: utility=1.000 aware=0.280 unaware=0.380
+    quantize 1: utility=1.000 aware=0.280 unaware=0.360
+--- OVCAR-8H / diff_pool ---
+  epoch 1/5 loss=2.7495 test_acc=1.000
+  epoch 5/5 loss=1.7729 test_acc=1.000
+  saved target.pt test_acc=1.000
+  epoch 1/5 loss=2.8258 test_acc=1.000
+  epoch 5/5 loss=2.2339 test_acc=1.000
+  saved shadow.pt test_acc=1.000
+  embeddings target_test=(10, 192) dim=192
+  property inference bins=4
+    acc={'num_nodes': 0.2, 'num_edges': 0.1, 'density': 0.5, 'diameter': 0.2, 'radius': 0.5}
+  subgraph inference random_walk
+    auc=0.470 acc=0.500
+  reconstruction skipped: not enough graphs under recon_max_nodes
+  defenses
+    none 0.0: utility=1.000 aware=0.300 unaware=0.300
+    laplace_absolute 0.0: utility=1.000 aware=0.300 unaware=0.300
+    laplace_absolute 1.0: utility=1.000 aware=0.320 unaware=0.260
+    laplace_absolute 5.0: utility=1.000 aware=0.340 unaware=0.360
+    laplace_absolute 10.0: utility=1.000 aware=0.200 unaware=0.280
+    laplace 0.5: utility=1.000 aware=0.300 unaware=0.280
+    gaussian 0.5: utility=1.000 aware=0.360 unaware=0.280
+    laplace 1.0: utility=1.000 aware=0.320 unaware=0.360
+    gaussian 1.0: utility=1.000 aware=0.260 unaware=0.280
+    pca 32: utility=1.000 aware=0.260 unaware=0.300
+    pca 8: utility=1.000 aware=0.260 unaware=0.300
+    quantize 4: utility=1.000 aware=0.340 unaware=0.300
+    quantize 1: utility=1.000 aware=0.440 unaware=0.400
+--- OVCAR-8H / mincut_pool ---
+  epoch 1/5 loss=0.6063 test_acc=1.000
+  epoch 5/5 loss=0.4797 test_acc=1.000
+  saved target.pt test_acc=1.000
+  epoch 1/5 loss=0.6588 test_acc=1.000
+  epoch 5/5 loss=0.4911 test_acc=1.000
+  saved shadow.pt test_acc=1.000
+  embeddings target_test=(10, 192) dim=192
+  property inference bins=4
+    acc={'num_nodes': 0.4, 'num_edges': 0.4, 'density': 0.2, 'diameter': 0.2, 'radius': 0.5}
+  subgraph inference random_walk
+    auc=0.470 acc=0.500
+  reconstruction skipped: not enough graphs under recon_max_nodes
+  defenses
+    none 0.0: utility=1.000 aware=0.340 unaware=0.340
+    laplace_absolute 0.0: utility=1.000 aware=0.340 unaware=0.340
+    laplace_absolute 1.0: utility=1.000 aware=0.320 unaware=0.400
+    laplace_absolute 5.0: utility=1.000 aware=0.340 unaware=0.340
+    laplace_absolute 10.0: utility=1.000 aware=0.260 unaware=0.320
+    laplace 0.5: utility=1.000 aware=0.380 unaware=0.300
+    gaussian 0.5: utility=1.000 aware=0.360 unaware=0.320
+    laplace 1.0: utility=1.000 aware=0.380 unaware=0.260
+    gaussian 1.0: utility=1.000 aware=0.340 unaware=0.280
+    pca 32: utility=1.000 aware=0.380 unaware=0.340
+    pca 8: utility=1.000 aware=0.380 unaware=0.340
+    quantize 4: utility=1.000 aware=0.380 unaware=0.340
+    quantize 1: utility=1.000 aware=0.380 unaware=0.340
+wrote results/extra/summary.json
+device=cpu seed=42
+=== dataset DD ===
+  graphs=60 features=89 classes=2 splits={'target': 24, 'shadow': 12, 'attack_train': 12, 'attack_test': 12}
+  computing graph properties
+--- DD / mean_pool ---
+  epoch 1/5 loss=0.7442 test_acc=0.250
+  epoch 5/5 loss=0.4193 test_acc=0.750
+  saved target.pt test_acc=0.750
+  epoch 1/5 loss=0.6858 test_acc=0.125
+  epoch 5/5 loss=0.4644 test_acc=0.875
+  saved shadow.pt test_acc=0.875
+  embeddings target_test=(12, 192) dim=192
+  property inference bins=4
+    acc={'num_nodes': 0.0, 'num_edges': 0.0, 'density': 0.08333333333333333, 'diameter': 0.25, 'radius': 0.5833333333333334}
+  subgraph inference random_walk
+    auc=0.632 acc=0.500
+  reconstruction skipped: not enough graphs under recon_max_nodes
+  defenses
+    none 0.0: utility=0.750 aware=0.183 unaware=0.183
+    laplace_absolute 0.0: utility=0.750 aware=0.183 unaware=0.183
+    laplace_absolute 1.0: utility=0.583 aware=0.367 unaware=0.300
+    laplace_absolute 5.0: utility=0.833 aware=0.200 unaware=0.317
+    laplace_absolute 10.0: utility=0.417 aware=0.333 unaware=0.300
+    laplace 0.5: utility=0.750 aware=0.250 unaware=0.217
+    gaussian 0.5: utility=0.750 aware=0.233 unaware=0.200
+    laplace 1.0: utility=0.750 aware=0.217 unaware=0.267
+    gaussian 1.0: utility=0.750 aware=0.283 unaware=0.233
+    pca 32: utility=0.750 aware=0.200 unaware=0.183
+    pca 8: utility=0.750 aware=0.200 unaware=0.183
+    quantize 4: utility=0.750 aware=0.200 unaware=0.183
+    quantize 1: utility=0.750 aware=0.200 unaware=0.200
+--- DD / diff_pool ---
+  epoch 1/5 loss=4.5213 test_acc=0.250
+  epoch 5/5 loss=3.1748 test_acc=0.750
+  saved target.pt test_acc=0.750
+  epoch 1/5 loss=4.4290 test_acc=0.875
+  epoch 5/5 loss=3.3782 test_acc=0.875
+  saved shadow.pt test_acc=0.875
+  embeddings target_test=(12, 192) dim=192
+  property inference bins=4
+    acc={'num_nodes': 0.5, 'num_edges': 0.16666666666666666, 'density': 0.3333333333333333, 'diameter': 0.5, 'radius': 0.5833333333333334}
+  subgraph inference random_walk
+    auc=0.549 acc=0.500
+  reconstruction skipped: not enough graphs under recon_max_nodes
+  defenses
+    none 0.0: utility=0.750 aware=0.417 unaware=0.417
+    laplace_absolute 0.0: utility=0.750 aware=0.417 unaware=0.417
+    laplace_absolute 1.0: utility=0.750 aware=0.350 unaware=0.400
+    laplace_absolute 5.0: utility=0.750 aware=0.167 unaware=0.367
+    laplace_absolute 10.0: utility=0.417 aware=0.333 unaware=0.217
+    laplace 0.5: utility=0.750 aware=0.283 unaware=0.417
+    gaussian 0.5: utility=0.750 aware=0.317 unaware=0.350
+    laplace 1.0: utility=0.750 aware=0.367 unaware=0.317
+    gaussian 1.0: utility=0.750 aware=0.233 unaware=0.333
+    pca 32: utility=0.750 aware=0.483 unaware=0.417
+    pca 8: utility=0.750 aware=0.483 unaware=0.417
+    quantize 4: utility=0.750 aware=0.417 unaware=0.417
+    quantize 1: utility=0.750 aware=0.417 unaware=0.350
+--- DD / mincut_pool ---
+  epoch 1/5 loss=1.4941 test_acc=0.250
+  epoch 5/5 loss=1.1583 test_acc=0.750
+  saved target.pt test_acc=0.750
+  epoch 1/5 loss=1.5528 test_acc=0.125
+  epoch 5/5 loss=1.2226 test_acc=0.125
+  saved shadow.pt test_acc=0.125
+  embeddings target_test=(12, 192) dim=192
+  property inference bins=4
+    acc={'num_nodes': 0.0, 'num_edges': 0.0, 'density': 0.3333333333333333, 'diameter': 0.25, 'radius': 0.5833333333333334}
+  subgraph inference random_walk
+    auc=0.472 acc=0.458
+  reconstruction skipped: not enough graphs under recon_max_nodes
+  defenses
+    none 0.0: utility=0.750 aware=0.233 unaware=0.233
+    laplace_absolute 0.0: utility=0.750 aware=0.233 unaware=0.233
+    laplace_absolute 1.0: utility=0.750 aware=0.350 unaware=0.433
+    laplace_absolute 5.0: utility=0.833 aware=0.183 unaware=0.417
+    laplace_absolute 10.0: utility=0.417 aware=0.333 unaware=0.283
+    laplace 0.5: utility=0.750 aware=0.183 unaware=0.250
+    gaussian 0.5: utility=0.750 aware=0.200 unaware=0.233
+    laplace 1.0: utility=0.750 aware=0.317 unaware=0.317
+    gaussian 1.0: utility=0.750 aware=0.317 unaware=0.283
+    pca 32: utility=0.750 aware=0.517 unaware=0.233
+    pca 8: utility=0.750 aware=0.467 unaware=0.233
+    quantize 4: utility=0.750 aware=0.517 unaware=0.233
+    quantize 1: utility=0.750 aware=0.500 unaware=0.233
+=== dataset OVCAR-8H ===
+  graphs=60 features=65 classes=2 splits={'target': 24, 'shadow': 12, 'attack_train': 12, 'attack_test': 12}
+  computing graph properties
+--- OVCAR-8H / mean_pool ---
+  epoch 1/5 loss=0.6915 test_acc=0.500
+  epoch 5/5 loss=0.6147 test_acc=0.500
+  saved target.pt test_acc=0.500
+  epoch 1/5 loss=0.6890 test_acc=0.458
+  epoch 5/5 loss=0.6505 test_acc=0.458
+  saved shadow.pt test_acc=0.458
+  embeddings target_test=(12, 192) dim=192
+  property inference bins=4
+    acc={'num_nodes': 0.25, 'num_edges': 0.3333333333333333, 'density': 0.25, 'diameter': 0.4166666666666667, 'radius': 0.3333333333333333}
+  subgraph inference random_walk
+    auc=0.458 acc=0.500
+  reconstruction skipped: not enough graphs under recon_max_nodes
+  defenses
+    none 0.0: utility=0.500 aware=0.317 unaware=0.317
+    laplace_absolute 0.0: utility=0.500 aware=0.317 unaware=0.317
+    laplace_absolute 1.0: utility=0.333 aware=0.283 unaware=0.300
+    laplace_absolute 5.0: utility=0.167 aware=0.250 unaware=0.250
+    laplace_absolute 10.0: utility=0.250 aware=0.167 unaware=0.333
+    laplace 0.5: utility=0.500 aware=0.300 unaware=0.383
+    gaussian 0.5: utility=0.500 aware=0.300 unaware=0.283
+    laplace 1.0: utility=0.583 aware=0.300 unaware=0.350
+    gaussian 1.0: utility=0.500 aware=0.283 unaware=0.317
+    pca 32: utility=0.500 aware=0.383 unaware=0.317
+    pca 8: utility=0.500 aware=0.367 unaware=0.317
+    quantize 4: utility=0.500 aware=0.383 unaware=0.317
+    quantize 1: utility=0.500 aware=0.383 unaware=0.400
+--- OVCAR-8H / diff_pool ---
+  epoch 1/5 loss=3.8595 test_acc=0.500
+  epoch 5/5 loss=2.5677 test_acc=0.500
+  saved target.pt test_acc=0.500
+  epoch 1/5 loss=3.8030 test_acc=0.542
+  epoch 5/5 loss=2.8560 test_acc=0.458
+  saved shadow.pt test_acc=0.458
+  embeddings target_test=(12, 192) dim=192
+  property inference bins=4
+    acc={'num_nodes': 0.25, 'num_edges': 0.16666666666666666, 'density': 0.25, 'diameter': 0.3333333333333333, 'radius': 0.4166666666666667}
+  subgraph inference random_walk
+    auc=0.514 acc=0.500
+  reconstruction skipped: not enough graphs under recon_max_nodes
+  defenses
+    none 0.0: utility=0.833 aware=0.283 unaware=0.283
+    laplace_absolute 0.0: utility=0.833 aware=0.283 unaware=0.283
+    laplace_absolute 1.0: utility=0.500 aware=0.350 unaware=0.283
+    laplace_absolute 5.0: utility=0.333 aware=0.333 unaware=0.283
+    laplace_absolute 10.0: utility=0.250 aware=0.183 unaware=0.233
+    laplace 0.5: utility=0.500 aware=0.283 unaware=0.283
+    gaussian 0.5: utility=0.583 aware=0.283 unaware=0.283
+    laplace 1.0: utility=0.667 aware=0.250 unaware=0.250
+    gaussian 1.0: utility=0.583 aware=0.200 unaware=0.317
+    pca 32: utility=0.750 aware=0.283 unaware=0.283
+    pca 8: utility=0.833 aware=0.283 unaware=0.283
+    quantize 4: utility=0.750 aware=0.317 unaware=0.283
+    quantize 1: utility=0.833 aware=0.333 unaware=0.283
+--- OVCAR-8H / mincut_pool ---
+  epoch 1/5 loss=1.5562 test_acc=0.500
+  epoch 5/5 loss=1.0517 test_acc=0.500
+  saved target.pt test_acc=0.500
+  epoch 1/5 loss=1.5237 test_acc=0.458
+  epoch 5/5 loss=1.1591 test_acc=0.458
+  saved shadow.pt test_acc=0.458
+  embeddings target_test=(12, 192) dim=192
+  property inference bins=4
+    acc={'num_nodes': 0.25, 'num_edges': 0.25, 'density': 0.16666666666666666, 'diameter': 0.4166666666666667, 'radius': 0.3333333333333333}
+  subgraph inference random_walk
+    auc=0.486 acc=0.500
+  reconstruction skipped: not enough graphs under recon_max_nodes
+  defenses
+    none 0.0: utility=0.750 aware=0.283 unaware=0.283
+    laplace_absolute 0.0: utility=0.750 aware=0.283 unaware=0.283
+    laplace_absolute 1.0: utility=0.333 aware=0.267 unaware=0.250
+    laplace_absolute 5.0: utility=0.167 aware=0.250 unaware=0.300
+    laplace_absolute 10.0: utility=0.250 aware=0.183 unaware=0.350
+    laplace 0.5: utility=0.500 aware=0.283 unaware=0.350
+    gaussian 0.5: utility=0.667 aware=0.283 unaware=0.300
+    laplace 1.0: utility=0.667 aware=0.300 unaware=0.233
+    gaussian 1.0: utility=0.417 aware=0.283 unaware=0.333
+    pca 32: utility=0.750 aware=0.300 unaware=0.283
+    pca 8: utility=0.750 aware=0.283 unaware=0.283
+    quantize 4: utility=0.750 aware=0.333 unaware=0.283
+    quantize 1: utility=0.917 aware=0.300 unaware=0.283
+wrote results/extra/summary.json
