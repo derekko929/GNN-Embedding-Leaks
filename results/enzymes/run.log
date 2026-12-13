@@ -1,0 +1,352 @@
+device=cpu seed=42
+=== dataset ENZYMES ===
+  graphs=180 features=21 classes=6 splits={'target': 72, 'shadow': 36, 'attack_train': 36, 'attack_test': 36}
+  computing graph properties
+--- ENZYMES / mean_pool ---
+  epoch 1/8 loss=1.7979 test_acc=0.139
+  epoch 5/8 loss=1.6473 test_acc=0.222
+  epoch 8/8 loss=1.5910 test_acc=0.250
+  saved target.pt test_acc=0.250
+  epoch 1/8 loss=1.7755 test_acc=0.194
+  epoch 5/8 loss=1.6267 test_acc=0.194
+  epoch 8/8 loss=1.5783 test_acc=0.194
+  saved shadow.pt test_acc=0.194
+  embeddings target_test=(36, 192) dim=192
+  property inference bins=2
+    acc={'num_nodes': 0.5833333333333334, 'num_edges': 0.6111111111111112, 'density': 0.5833333333333334, 'diameter': 0.6388888888888888, 'radius': 0.5}
+  property inference bins=4
+    acc={'num_nodes': 0.19444444444444445, 'num_edges': 0.16666666666666666, 'density': 0.1111111111111111, 'diameter': 0.19444444444444445, 'radius': 0.3611111111111111}
+  property inference bins=6
+    acc={'num_nodes': 0.2222222222222222, 'num_edges': 0.16666666666666666, 'density': 0.08333333333333333, 'diameter': 0.2222222222222222, 'radius': 0.1388888888888889}
+  property inference bins=8
+    acc={'num_nodes': 0.08333333333333333, 'num_edges': 0.1388888888888889, 'density': 0.08333333333333333, 'diameter': 0.25, 'radius': 0.2222222222222222}
+  subgraph inference random_walk
+    auc=0.584 acc=0.500
+  subgraph inference snowball
+    auc=0.613 acc=0.431
+  subgraph inference forest_fire
+    auc=0.621 acc=0.458
+  reconstruction train=10 test=15
+    wl=0.097
+  defenses
+    none 0.0: utility=0.250 aware=0.206 unaware=0.206
+    laplace_absolute 0.0: utility=0.250 aware=0.206 unaware=0.206
+    laplace_absolute 0.5: utility=0.167 aware=0.233 unaware=0.206
+    laplace_absolute 1.0: utility=0.278 aware=0.206 unaware=0.206
+    laplace_absolute 2.0: utility=0.111 aware=0.233 unaware=0.189
+    laplace_absolute 5.0: utility=0.111 aware=0.178 unaware=0.139
+    laplace_absolute 10.0: utility=0.167 aware=0.217 unaware=0.161
+    laplace 0.1: utility=0.222 aware=0.211 unaware=0.194
+    gaussian 0.1: utility=0.250 aware=0.200 unaware=0.194
+    laplace 0.25: utility=0.222 aware=0.172 unaware=0.206
+    gaussian 0.25: utility=0.139 aware=0.233 unaware=0.217
+    laplace 0.5: utility=0.167 aware=0.200 unaware=0.217
+    gaussian 0.5: utility=0.194 aware=0.194 unaware=0.217
+    laplace 1.0: utility=0.222 aware=0.261 unaware=0.233
+    gaussian 1.0: utility=0.167 aware=0.222 unaware=0.222
+    laplace 2.0: utility=0.278 aware=0.228 unaware=0.211
+    gaussian 2.0: utility=0.278 aware=0.161 unaware=0.206
+    pca 128: utility=0.250 aware=0.200 unaware=0.200
+    pca 64: utility=0.250 aware=0.183 unaware=0.200
+    pca 32: utility=0.250 aware=0.206 unaware=0.194
+    pca 16: utility=0.222 aware=0.194 unaware=0.200
+    pca 8: utility=0.250 aware=0.183 unaware=0.194
+    quantize 8: utility=0.250 aware=0.189 unaware=0.200
+    quantize 4: utility=0.222 aware=0.217 unaware=0.194
+    quantize 2: utility=0.222 aware=0.233 unaware=0.233
+    quantize 1: utility=0.139 aware=0.261 unaware=0.283
+--- ENZYMES / diff_pool ---
+  epoch 1/8 loss=3.7814 test_acc=0.111
+  epoch 5/8 loss=2.6414 test_acc=0.361
+  epoch 8/8 loss=1.9470 test_acc=0.417
+  saved target.pt test_acc=0.417
+  epoch 1/8 loss=4.0317 test_acc=0.153
+  epoch 5/8 loss=3.0138 test_acc=0.250
+  epoch 8/8 loss=2.4131 test_acc=0.208
+  saved shadow.pt test_acc=0.208
+  embeddings target_test=(36, 192) dim=192
+  property inference bins=2
+    acc={'num_nodes': 0.6944444444444444, 'num_edges': 0.6388888888888888, 'density': 0.6666666666666666, 'diameter': 0.5833333333333334, 'radius': 0.5555555555555556}
+  property inference bins=4
+    acc={'num_nodes': 0.1388888888888889, 'num_edges': 0.1111111111111111, 'density': 0.25, 'diameter': 0.19444444444444445, 'radius': 0.3333333333333333}
+  property inference bins=6
+    acc={'num_nodes': 0.2777777777777778, 'num_edges': 0.08333333333333333, 'density': 0.3055555555555556, 'diameter': 0.1111111111111111, 'radius': 0.1111111111111111}
+  property inference bins=8
+    acc={'num_nodes': 0.08333333333333333, 'num_edges': 0.08333333333333333, 'density': 0.08333333333333333, 'diameter': 0.2222222222222222, 'radius': 0.19444444444444445}
+  subgraph inference random_walk
+    auc=0.223 acc=0.333
+  subgraph inference snowball
+    auc=0.289 acc=0.403
+  subgraph inference forest_fire
+    auc=0.378 acc=0.486
+  reconstruction train=10 test=15
+    wl=0.106
+  defenses
+    none 0.0: utility=0.389 aware=0.206 unaware=0.206
+    laplace_absolute 0.0: utility=0.389 aware=0.206 unaware=0.206
+    laplace_absolute 0.5: utility=0.278 aware=0.256 unaware=0.239
+    laplace_absolute 1.0: utility=0.306 aware=0.206 unaware=0.217
+    laplace_absolute 2.0: utility=0.111 aware=0.256 unaware=0.172
+    laplace_absolute 5.0: utility=0.167 aware=0.161 unaware=0.217
+    laplace_absolute 10.0: utility=0.167 aware=0.217 unaware=0.244
+    laplace 0.1: utility=0.361 aware=0.239 unaware=0.244
+    gaussian 0.1: utility=0.389 aware=0.206 unaware=0.206
+    laplace 0.25: utility=0.333 aware=0.206 unaware=0.183
+    gaussian 0.25: utility=0.333 aware=0.244 unaware=0.239
+    laplace 0.5: utility=0.278 aware=0.194 unaware=0.239
+    gaussian 0.5: utility=0.333 aware=0.206 unaware=0.211
+    laplace 1.0: utility=0.250 aware=0.239 unaware=0.189
+    gaussian 1.0: utility=0.306 aware=0.233 unaware=0.206
+    laplace 2.0: utility=0.278 aware=0.306 unaware=0.289
+    gaussian 2.0: utility=0.278 aware=0.239 unaware=0.233
+    pca 128: utility=0.333 aware=0.250 unaware=0.217
+    pca 64: utility=0.278 aware=0.256 unaware=0.233
+    pca 32: utility=0.278 aware=0.239 unaware=0.206
+    pca 16: utility=0.278 aware=0.233 unaware=0.217
+    pca 8: utility=0.278 aware=0.189 unaware=0.211
+    quantize 8: utility=0.389 aware=0.244 unaware=0.211
+    quantize 4: utility=0.389 aware=0.211 unaware=0.206
+    quantize 2: utility=0.417 aware=0.233 unaware=0.217
+    quantize 1: utility=0.222 aware=0.206 unaware=0.267
+--- ENZYMES / mincut_pool ---
+  epoch 1/8 loss=2.2358 test_acc=0.139
+  epoch 5/8 loss=1.9999 test_acc=0.278
+  epoch 8/8 loss=1.7745 test_acc=0.278
+  saved target.pt test_acc=0.278
+  epoch 1/8 loss=2.3308 test_acc=0.208
+  epoch 5/8 loss=1.8770 test_acc=0.264
+  epoch 8/8 loss=1.7003 test_acc=0.264
+  saved shadow.pt test_acc=0.264
+  embeddings target_test=(36, 192) dim=192
+  property inference bins=2
+    acc={'num_nodes': 0.4444444444444444, 'num_edges': 0.4722222222222222, 'density': 0.5833333333333334, 'diameter': 0.5, 'radius': 0.5833333333333334}
+  property inference bins=4
+    acc={'num_nodes': 0.16666666666666666, 'num_edges': 0.2222222222222222, 'density': 0.1111111111111111, 'diameter': 0.16666666666666666, 'radius': 0.2777777777777778}
+  property inference bins=6
+    acc={'num_nodes': 0.2222222222222222, 'num_edges': 0.027777777777777776, 'density': 0.0, 'diameter': 0.1388888888888889, 'radius': 0.1111111111111111}
+  property inference bins=8
+    acc={'num_nodes': 0.08333333333333333, 'num_edges': 0.2777777777777778, 'density': 0.1111111111111111, 'diameter': 0.1388888888888889, 'radius': 0.19444444444444445}
+  subgraph inference random_walk
+    auc=0.278 acc=0.458
+  subgraph inference snowball
+    auc=0.438 acc=0.486
+  subgraph inference forest_fire
+    auc=0.332 acc=0.389
+  reconstruction train=10 test=15
+    wl=0.063
+  defenses
+    none 0.0: utility=0.333 aware=0.189 unaware=0.189
+    laplace_absolute 0.0: utility=0.333 aware=0.189 unaware=0.189
+    laplace_absolute 0.5: utility=0.333 aware=0.167 unaware=0.150
+    laplace_absolute 1.0: utility=0.333 aware=0.206 unaware=0.211
+    laplace_absolute 2.0: utility=0.194 aware=0.283 unaware=0.228
+    laplace_absolute 5.0: utility=0.139 aware=0.167 unaware=0.217
+    laplace_absolute 10.0: utility=0.167 aware=0.228 unaware=0.183
+    laplace 0.1: utility=0.361 aware=0.194 unaware=0.200
+    gaussian 0.1: utility=0.333 aware=0.206 unaware=0.194
+    laplace 0.25: utility=0.250 aware=0.183 unaware=0.172
+    gaussian 0.25: utility=0.306 aware=0.206 unaware=0.194
+    laplace 0.5: utility=0.306 aware=0.178 unaware=0.189
+    gaussian 0.5: utility=0.306 aware=0.222 unaware=0.233
+    laplace 1.0: utility=0.306 aware=0.233 unaware=0.206
+    gaussian 1.0: utility=0.250 aware=0.172 unaware=0.178
+    laplace 2.0: utility=0.250 aware=0.244 unaware=0.233
+    gaussian 2.0: utility=0.306 aware=0.256 unaware=0.167
+    pca 128: utility=0.250 aware=0.222 unaware=0.189
+    pca 64: utility=0.250 aware=0.228 unaware=0.167
+    pca 32: utility=0.278 aware=0.261 unaware=0.172
+    pca 16: utility=0.250 aware=0.256 unaware=0.189
+    pca 8: utility=0.167 aware=0.222 unaware=0.206
+    quantize 8: utility=0.306 aware=0.222 unaware=0.194
+    quantize 4: utility=0.361 aware=0.206 unaware=0.200
+    quantize 2: utility=0.444 aware=0.200 unaware=0.194
+    quantize 1: utility=0.139 aware=0.161 unaware=0.167
+wrote results/enzymes/summary.json
+device=cpu seed=42
+=== dataset ENZYMES ===
+  graphs=314 features=21 classes=6 splits={'target': 126, 'shadow': 63, 'attack_train': 63, 'attack_test': 62}
+  computing graph properties
+--- ENZYMES / mean_pool ---
+  epoch 1/30 loss=1.7914 test_acc=0.113
+  epoch 5/30 loss=1.6133 test_acc=0.403
+  epoch 10/30 loss=1.5228 test_acc=0.371
+  epoch 15/30 loss=1.3314 test_acc=0.419
+  epoch 20/30 loss=1.1684 test_acc=0.403
+  epoch 25/30 loss=0.9837 test_acc=0.435
+  epoch 30/30 loss=0.7956 test_acc=0.452
+  saved target.pt test_acc=0.452
+  epoch 1/30 loss=1.7844 test_acc=0.151
+  epoch 5/30 loss=1.6680 test_acc=0.198
+  epoch 10/30 loss=1.5960 test_acc=0.254
+  epoch 15/30 loss=1.4961 test_acc=0.294
+  epoch 20/30 loss=1.3962 test_acc=0.302
+  epoch 25/30 loss=1.2624 test_acc=0.357
+  epoch 30/30 loss=1.1609 test_acc=0.389
+  saved shadow.pt test_acc=0.389
+  embeddings target_test=(62, 192) dim=192
+  property inference bins=2
+    acc={'num_nodes': 0.6290322580645161, 'num_edges': 0.5483870967741935, 'density': 0.5806451612903226, 'diameter': 0.7419354838709677, 'radius': 0.7419354838709677}
+  property inference bins=4
+    acc={'num_nodes': 0.3387096774193548, 'num_edges': 0.3548387096774194, 'density': 0.41935483870967744, 'diameter': 0.5645161290322581, 'radius': 0.5645161290322581}
+  property inference bins=6
+    acc={'num_nodes': 0.1774193548387097, 'num_edges': 0.16129032258064516, 'density': 0.22580645161290322, 'diameter': 0.3548387096774194, 'radius': 0.2903225806451613}
+  property inference bins=8
+    acc={'num_nodes': 0.1935483870967742, 'num_edges': 0.22580645161290322, 'density': 0.20967741935483872, 'diameter': 0.25806451612903225, 'radius': 0.41935483870967744}
+  subgraph inference random_walk
+    auc=0.680 acc=0.516
+  subgraph inference snowball
+    auc=0.661 acc=0.548
+  subgraph inference forest_fire
+    auc=0.652 acc=0.524
+  reconstruction train=15 test=15
+    wl=0.136
+  defenses
+    none 0.0: utility=0.371 aware=0.448 unaware=0.448
+    laplace_absolute 0.0: utility=0.371 aware=0.448 unaware=0.448
+    laplace_absolute 0.5: utility=0.274 aware=0.313 unaware=0.361
+    laplace_absolute 1.0: utility=0.210 aware=0.294 unaware=0.332
+    laplace_absolute 2.0: utility=0.210 aware=0.290 unaware=0.242
+    laplace_absolute 5.0: utility=0.194 aware=0.335 unaware=0.239
+    laplace_absolute 10.0: utility=0.177 aware=0.258 unaware=0.216
+    laplace 0.1: utility=0.371 aware=0.426 unaware=0.452
+    gaussian 0.1: utility=0.371 aware=0.384 unaware=0.445
+    laplace 0.25: utility=0.403 aware=0.348 unaware=0.419
+    gaussian 0.25: utility=0.355 aware=0.397 unaware=0.455
+    laplace 0.5: utility=0.290 aware=0.361 unaware=0.439
+    gaussian 0.5: utility=0.339 aware=0.387 unaware=0.400
+    laplace 1.0: utility=0.226 aware=0.281 unaware=0.345
+    gaussian 1.0: utility=0.274 aware=0.365 unaware=0.390
+    laplace 2.0: utility=0.161 aware=0.335 unaware=0.371
+    gaussian 2.0: utility=0.145 aware=0.313 unaware=0.355
+    pca 128: utility=0.355 aware=0.429 unaware=0.452
+    pca 64: utility=0.355 aware=0.419 unaware=0.455
+    pca 32: utility=0.339 aware=0.394 unaware=0.442
+    pca 16: utility=0.355 aware=0.348 unaware=0.439
+    pca 8: utility=0.290 aware=0.335 unaware=0.419
+    quantize 8: utility=0.387 aware=0.423 unaware=0.448
+    quantize 4: utility=0.371 aware=0.406 unaware=0.435
+    quantize 2: utility=0.355 aware=0.432 unaware=0.423
+    quantize 1: utility=0.274 aware=0.319 unaware=0.294
+--- ENZYMES / diff_pool ---
+  epoch 1/30 loss=3.5884 test_acc=0.274
+  epoch 5/30 loss=2.0373 test_acc=0.339
+  epoch 10/30 loss=1.4359 test_acc=0.371
+  epoch 15/30 loss=1.0533 test_acc=0.452
+  epoch 20/30 loss=0.7640 test_acc=0.452
+  epoch 25/30 loss=0.7204 test_acc=0.468
+  epoch 30/30 loss=0.5592 test_acc=0.435
+  saved target.pt test_acc=0.435
+  epoch 1/30 loss=3.7918 test_acc=0.143
+  epoch 5/30 loss=2.6041 test_acc=0.230
+  epoch 10/30 loss=1.6904 test_acc=0.373
+  epoch 15/30 loss=1.0642 test_acc=0.429
+  epoch 20/30 loss=0.8483 test_acc=0.437
+  epoch 25/30 loss=0.6398 test_acc=0.468
+  epoch 30/30 loss=0.5963 test_acc=0.429
+  saved shadow.pt test_acc=0.429
+  embeddings target_test=(62, 192) dim=192
+  property inference bins=2
+    acc={'num_nodes': 0.6451612903225806, 'num_edges': 0.532258064516129, 'density': 0.6290322580645161, 'diameter': 0.7258064516129032, 'radius': 0.7419354838709677}
+  property inference bins=4
+    acc={'num_nodes': 0.3709677419354839, 'num_edges': 0.4032258064516129, 'density': 0.3548387096774194, 'diameter': 0.45161290322580644, 'radius': 0.45161290322580644}
+  property inference bins=6
+    acc={'num_nodes': 0.22580645161290322, 'num_edges': 0.0967741935483871, 'density': 0.27419354838709675, 'diameter': 0.20967741935483872, 'radius': 0.24193548387096775}
+  property inference bins=8
+    acc={'num_nodes': 0.22580645161290322, 'num_edges': 0.16129032258064516, 'density': 0.20967741935483872, 'diameter': 0.1935483870967742, 'radius': 0.22580645161290322}
+  subgraph inference random_walk
+    auc=0.450 acc=0.435
+  subgraph inference snowball
+    auc=0.379 acc=0.403
+  subgraph inference forest_fire
+    auc=0.379 acc=0.411
+  reconstruction train=15 test=15
+    wl=0.223
+  defenses
+    none 0.0: utility=0.387 aware=0.406 unaware=0.406
+    laplace_absolute 0.0: utility=0.387 aware=0.406 unaware=0.406
+    laplace_absolute 0.5: utility=0.387 aware=0.390 unaware=0.394
+    laplace_absolute 1.0: utility=0.355 aware=0.323 unaware=0.361
+    laplace_absolute 2.0: utility=0.258 aware=0.306 unaware=0.368
+    laplace_absolute 5.0: utility=0.161 aware=0.339 unaware=0.342
+    laplace_absolute 10.0: utility=0.161 aware=0.277 unaware=0.235
+    laplace 0.1: utility=0.403 aware=0.348 unaware=0.381
+    gaussian 0.1: utility=0.403 aware=0.410 unaware=0.403
+    laplace 0.25: utility=0.452 aware=0.400 unaware=0.397
+    gaussian 0.25: utility=0.371 aware=0.445 unaware=0.403
+    laplace 0.5: utility=0.290 aware=0.352 unaware=0.365
+    gaussian 0.5: utility=0.387 aware=0.355 unaware=0.406
+    laplace 1.0: utility=0.242 aware=0.277 unaware=0.381
+    gaussian 1.0: utility=0.355 aware=0.377 unaware=0.368
+    laplace 2.0: utility=0.194 aware=0.306 unaware=0.303
+    gaussian 2.0: utility=0.210 aware=0.290 unaware=0.303
+    pca 128: utility=0.387 aware=0.410 unaware=0.413
+    pca 64: utility=0.403 aware=0.390 unaware=0.413
+    pca 32: utility=0.371 aware=0.442 unaware=0.413
+    pca 16: utility=0.403 aware=0.439 unaware=0.432
+    pca 8: utility=0.339 aware=0.384 unaware=0.371
+    quantize 8: utility=0.387 aware=0.400 unaware=0.403
+    quantize 4: utility=0.387 aware=0.371 unaware=0.394
+    quantize 2: utility=0.355 aware=0.297 unaware=0.365
+    quantize 1: utility=0.403 aware=0.265 unaware=0.371
+--- ENZYMES / mincut_pool ---
+  epoch 1/30 loss=2.2580 test_acc=0.242
+  epoch 5/30 loss=1.8153 test_acc=0.387
+  epoch 10/30 loss=1.6059 test_acc=0.355
+  epoch 15/30 loss=1.2951 test_acc=0.532
+  epoch 20/30 loss=1.0506 test_acc=0.435
+  epoch 25/30 loss=0.8823 test_acc=0.548
+  epoch 30/30 loss=1.0001 test_acc=0.516
+  saved target.pt test_acc=0.516
+  epoch 1/30 loss=2.2860 test_acc=0.159
+  epoch 5/30 loss=1.9637 test_acc=0.167
+  epoch 10/30 loss=1.6777 test_acc=0.294
+  epoch 15/30 loss=1.2792 test_acc=0.302
+  epoch 20/30 loss=1.1670 test_acc=0.325
+  epoch 25/30 loss=0.8788 test_acc=0.349
+  epoch 30/30 loss=0.8652 test_acc=0.389
+  saved shadow.pt test_acc=0.389
+  embeddings target_test=(62, 192) dim=192
+  property inference bins=2
+    acc={'num_nodes': 0.41935483870967744, 'num_edges': 0.45161290322580644, 'density': 0.3225806451612903, 'diameter': 0.5645161290322581, 'radius': 0.5645161290322581}
+  property inference bins=4
+    acc={'num_nodes': 0.25806451612903225, 'num_edges': 0.2903225806451613, 'density': 0.25806451612903225, 'diameter': 0.3548387096774194, 'radius': 0.3387096774193548}
+  property inference bins=6
+    acc={'num_nodes': 0.1774193548387097, 'num_edges': 0.1774193548387097, 'density': 0.1774193548387097, 'diameter': 0.1935483870967742, 'radius': 0.20967741935483872}
+  property inference bins=8
+    acc={'num_nodes': 0.0967741935483871, 'num_edges': 0.12903225806451613, 'density': 0.14516129032258066, 'diameter': 0.16129032258064516, 'radius': 0.3387096774193548}
+  subgraph inference random_walk
+    auc=0.292 acc=0.347
+  subgraph inference snowball
+    auc=0.469 acc=0.476
+  subgraph inference forest_fire
+    auc=0.438 acc=0.468
+  reconstruction train=15 test=15
+    wl=0.222
+  defenses
+    none 0.0: utility=0.403 aware=0.300 unaware=0.300
+    laplace_absolute 0.0: utility=0.403 aware=0.300 unaware=0.300
+    laplace_absolute 0.5: utility=0.355 aware=0.281 unaware=0.258
+    laplace_absolute 1.0: utility=0.290 aware=0.252 unaware=0.261
+    laplace_absolute 2.0: utility=0.242 aware=0.319 unaware=0.319
+    laplace_absolute 5.0: utility=0.194 aware=0.335 unaware=0.319
+    laplace_absolute 10.0: utility=0.145 aware=0.281 unaware=0.310
+    laplace 0.1: utility=0.387 aware=0.306 unaware=0.300
+    gaussian 0.1: utility=0.371 aware=0.290 unaware=0.281
+    laplace 0.25: utility=0.419 aware=0.265 unaware=0.232
+    gaussian 0.25: utility=0.403 aware=0.332 unaware=0.290
+    laplace 0.5: utility=0.355 aware=0.242 unaware=0.281
+    gaussian 0.5: utility=0.403 aware=0.290 unaware=0.284
+    laplace 1.0: utility=0.339 aware=0.248 unaware=0.281
+    gaussian 1.0: utility=0.258 aware=0.277 unaware=0.219
+    laplace 2.0: utility=0.161 aware=0.365 unaware=0.332
+    gaussian 2.0: utility=0.242 aware=0.271 unaware=0.339
+    pca 128: utility=0.419 aware=0.268 unaware=0.277
+    pca 64: utility=0.403 aware=0.239 unaware=0.245
+    pca 32: utility=0.339 aware=0.223 unaware=0.265
+    pca 16: utility=0.403 aware=0.313 unaware=0.258
+    pca 8: utility=0.355 aware=0.281 unaware=0.210
+    quantize 8: utility=0.403 aware=0.290 unaware=0.294
+    quantize 4: utility=0.403 aware=0.281 unaware=0.290
+    quantize 2: utility=0.371 aware=0.258 unaware=0.277
+    quantize 1: utility=0.323 aware=0.310 unaware=0.329
+wrote results/enzymes/summary.json
