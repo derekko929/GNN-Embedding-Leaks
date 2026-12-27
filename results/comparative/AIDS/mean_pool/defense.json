@@ -1,0 +1,574 @@
+{
+  "skipped": false,
+  "demo_bins": 4,
+  "clean_utility": 0.9772727272727273,
+  "clean_property": {
+    "num_nodes": 0.2727272727272727,
+    "num_edges": 0.29545454545454547,
+    "density": 0.36363636363636365,
+    "diameter": 0.25,
+    "radius": 0.36363636363636365
+  },
+  "clean_property_mean": 0.3090909090909091,
+  "rows": [
+    {
+      "defense": "none",
+      "strength": 0.0,
+      "detail": {},
+      "utility": 0.9772727272727273,
+      "property_aware": {
+        "num_nodes": 0.2727272727272727,
+        "num_edges": 0.29545454545454547,
+        "density": 0.36363636363636365,
+        "diameter": 0.25,
+        "radius": 0.36363636363636365
+      },
+      "property_aware_mean": 0.3090909090909091,
+      "property_unaware": {
+        "num_nodes": 0.2727272727272727,
+        "num_edges": 0.29545454545454547,
+        "density": 0.36363636363636365,
+        "diameter": 0.25,
+        "radius": 0.36363636363636365
+      },
+      "property_unaware_mean": 0.3090909090909091
+    },
+    {
+      "defense": "laplace_absolute",
+      "strength": 0.0,
+      "detail": {
+        "scale": 0.0
+      },
+      "utility": 0.9772727272727273,
+      "property_aware": {
+        "num_nodes": 0.2727272727272727,
+        "num_edges": 0.29545454545454547,
+        "density": 0.36363636363636365,
+        "diameter": 0.25,
+        "radius": 0.36363636363636365
+      },
+      "property_aware_mean": 0.3090909090909091,
+      "property_unaware": {
+        "num_nodes": 0.2727272727272727,
+        "num_edges": 0.29545454545454547,
+        "density": 0.36363636363636365,
+        "diameter": 0.25,
+        "radius": 0.36363636363636365
+      },
+      "property_unaware_mean": 0.3090909090909091
+    },
+    {
+      "defense": "laplace_absolute",
+      "strength": 1.0,
+      "detail": {
+        "scale": 1.0
+      },
+      "utility": 0.9318181818181818,
+      "property_aware": {
+        "num_nodes": 0.20454545454545456,
+        "num_edges": 0.25,
+        "density": 0.20454545454545456,
+        "diameter": 0.20454545454545456,
+        "radius": 0.45454545454545453
+      },
+      "property_aware_mean": 0.26363636363636367,
+      "property_unaware": {
+        "num_nodes": 0.2727272727272727,
+        "num_edges": 0.4090909090909091,
+        "density": 0.25,
+        "diameter": 0.36363636363636365,
+        "radius": 0.5227272727272727
+      },
+      "property_unaware_mean": 0.36363636363636365
+    },
+    {
+      "defense": "laplace_absolute",
+      "strength": 2.0,
+      "detail": {
+        "scale": 2.0
+      },
+      "utility": 0.9090909090909091,
+      "property_aware": {
+        "num_nodes": 0.36363636363636365,
+        "num_edges": 0.2727272727272727,
+        "density": 0.22727272727272727,
+        "diameter": 0.29545454545454547,
+        "radius": 0.5227272727272727
+      },
+      "property_aware_mean": 0.33636363636363636,
+      "property_unaware": {
+        "num_nodes": 0.3181818181818182,
+        "num_edges": 0.36363636363636365,
+        "density": 0.25,
+        "diameter": 0.18181818181818182,
+        "radius": 0.45454545454545453
+      },
+      "property_unaware_mean": 0.31363636363636366
+    },
+    {
+      "defense": "laplace_absolute",
+      "strength": 5.0,
+      "detail": {
+        "scale": 5.0
+      },
+      "utility": 0.8636363636363636,
+      "property_aware": {
+        "num_nodes": 0.36363636363636365,
+        "num_edges": 0.25,
+        "density": 0.3409090909090909,
+        "diameter": 0.18181818181818182,
+        "radius": 0.4318181818181818
+      },
+      "property_aware_mean": 0.31363636363636366,
+      "property_unaware": {
+        "num_nodes": 0.20454545454545456,
+        "num_edges": 0.3181818181818182,
+        "density": 0.1590909090909091,
+        "diameter": 0.20454545454545456,
+        "radius": 0.29545454545454547
+      },
+      "property_unaware_mean": 0.2363636363636364
+    },
+    {
+      "defense": "laplace_absolute",
+      "strength": 10.0,
+      "detail": {
+        "scale": 10.0
+      },
+      "utility": 0.8409090909090909,
+      "property_aware": {
+        "num_nodes": 0.3409090909090909,
+        "num_edges": 0.18181818181818182,
+        "density": 0.20454545454545456,
+        "diameter": 0.22727272727272727,
+        "radius": 0.45454545454545453
+      },
+      "property_aware_mean": 0.28181818181818186,
+      "property_unaware": {
+        "num_nodes": 0.20454545454545456,
+        "num_edges": 0.25,
+        "density": 0.3181818181818182,
+        "diameter": 0.3409090909090909,
+        "radius": 0.5227272727272727
+      },
+      "property_unaware_mean": 0.32727272727272727
+    },
+    {
+      "defense": "laplace",
+      "strength": 0.25,
+      "detail": {
+        "scale": 0.08288376951745574
+      },
+      "utility": 0.9772727272727273,
+      "property_aware": {
+        "num_nodes": 0.3181818181818182,
+        "num_edges": 0.3181818181818182,
+        "density": 0.4772727272727273,
+        "diameter": 0.36363636363636365,
+        "radius": 0.5227272727272727
+      },
+      "property_aware_mean": 0.4,
+      "property_unaware": {
+        "num_nodes": 0.2727272727272727,
+        "num_edges": 0.29545454545454547,
+        "density": 0.38636363636363635,
+        "diameter": 0.2727272727272727,
+        "radius": 0.4090909090909091
+      },
+      "property_unaware_mean": 0.32727272727272727
+    },
+    {
+      "defense": "gaussian",
+      "strength": 0.25,
+      "detail": {
+        "std": 0.08288376951745574
+      },
+      "utility": 0.9772727272727273,
+      "property_aware": {
+        "num_nodes": 0.3181818181818182,
+        "num_edges": 0.38636363636363635,
+        "density": 0.5,
+        "diameter": 0.4090909090909091,
+        "radius": 0.5
+      },
+      "property_aware_mean": 0.42272727272727273,
+      "property_unaware": {
+        "num_nodes": 0.25,
+        "num_edges": 0.29545454545454547,
+        "density": 0.36363636363636365,
+        "diameter": 0.25,
+        "radius": 0.3409090909090909
+      },
+      "property_unaware_mean": 0.3
+    },
+    {
+      "defense": "laplace",
+      "strength": 0.5,
+      "detail": {
+        "scale": 0.16576753903491148
+      },
+      "utility": 0.9772727272727273,
+      "property_aware": {
+        "num_nodes": 0.29545454545454547,
+        "num_edges": 0.2727272727272727,
+        "density": 0.45454545454545453,
+        "diameter": 0.25,
+        "radius": 0.4772727272727273
+      },
+      "property_aware_mean": 0.35,
+      "property_unaware": {
+        "num_nodes": 0.29545454545454547,
+        "num_edges": 0.3181818181818182,
+        "density": 0.36363636363636365,
+        "diameter": 0.2727272727272727,
+        "radius": 0.3409090909090909
+      },
+      "property_unaware_mean": 0.3181818181818182
+    },
+    {
+      "defense": "gaussian",
+      "strength": 0.5,
+      "detail": {
+        "std": 0.16576753903491148
+      },
+      "utility": 0.9772727272727273,
+      "property_aware": {
+        "num_nodes": 0.38636363636363635,
+        "num_edges": 0.38636363636363635,
+        "density": 0.4318181818181818,
+        "diameter": 0.3181818181818182,
+        "radius": 0.4318181818181818
+      },
+      "property_aware_mean": 0.39090909090909093,
+      "property_unaware": {
+        "num_nodes": 0.29545454545454547,
+        "num_edges": 0.3181818181818182,
+        "density": 0.4090909090909091,
+        "diameter": 0.29545454545454547,
+        "radius": 0.45454545454545453
+      },
+      "property_unaware_mean": 0.35454545454545455
+    },
+    {
+      "defense": "laplace",
+      "strength": 1.0,
+      "detail": {
+        "scale": 0.33153507806982296
+      },
+      "utility": 0.9545454545454546,
+      "property_aware": {
+        "num_nodes": 0.2727272727272727,
+        "num_edges": 0.29545454545454547,
+        "density": 0.3181818181818182,
+        "diameter": 0.29545454545454547,
+        "radius": 0.5
+      },
+      "property_aware_mean": 0.3363636363636363,
+      "property_unaware": {
+        "num_nodes": 0.3181818181818182,
+        "num_edges": 0.36363636363636365,
+        "density": 0.45454545454545453,
+        "diameter": 0.25,
+        "radius": 0.3409090909090909
+      },
+      "property_unaware_mean": 0.34545454545454546
+    },
+    {
+      "defense": "gaussian",
+      "strength": 1.0,
+      "detail": {
+        "std": 0.33153507806982296
+      },
+      "utility": 0.9545454545454546,
+      "property_aware": {
+        "num_nodes": 0.2727272727272727,
+        "num_edges": 0.25,
+        "density": 0.38636363636363635,
+        "diameter": 0.4318181818181818,
+        "radius": 0.5227272727272727
+      },
+      "property_aware_mean": 0.3727272727272727,
+      "property_unaware": {
+        "num_nodes": 0.29545454545454547,
+        "num_edges": 0.3181818181818182,
+        "density": 0.4090909090909091,
+        "diameter": 0.3181818181818182,
+        "radius": 0.4090909090909091
+      },
+      "property_unaware_mean": 0.35
+    },
+    {
+      "defense": "laplace",
+      "strength": 2.0,
+      "detail": {
+        "scale": 0.6630701561396459
+      },
+      "utility": 0.9772727272727273,
+      "property_aware": {
+        "num_nodes": 0.25,
+        "num_edges": 0.22727272727272727,
+        "density": 0.36363636363636365,
+        "diameter": 0.4318181818181818,
+        "radius": 0.45454545454545453
+      },
+      "property_aware_mean": 0.34545454545454546,
+      "property_unaware": {
+        "num_nodes": 0.25,
+        "num_edges": 0.36363636363636365,
+        "density": 0.25,
+        "diameter": 0.29545454545454547,
+        "radius": 0.45454545454545453
+      },
+      "property_unaware_mean": 0.32272727272727275
+    },
+    {
+      "defense": "gaussian",
+      "strength": 2.0,
+      "detail": {
+        "std": 0.6630701561396459
+      },
+      "utility": 0.9772727272727273,
+      "property_aware": {
+        "num_nodes": 0.25,
+        "num_edges": 0.25,
+        "density": 0.20454545454545456,
+        "diameter": 0.20454545454545456,
+        "radius": 0.45454545454545453
+      },
+      "property_aware_mean": 0.27272727272727276,
+      "property_unaware": {
+        "num_nodes": 0.3181818181818182,
+        "num_edges": 0.38636363636363635,
+        "density": 0.3181818181818182,
+        "diameter": 0.22727272727272727,
+        "radius": 0.3409090909090909
+      },
+      "property_unaware_mean": 0.3181818181818182
+    },
+    {
+      "defense": "pca",
+      "strength": 64,
+      "detail": {
+        "components": 64
+      },
+      "utility": 0.9772727272727273,
+      "property_aware": {
+        "num_nodes": 0.4090909090909091,
+        "num_edges": 0.38636363636363635,
+        "density": 0.5,
+        "diameter": 0.36363636363636365,
+        "radius": 0.5227272727272727
+      },
+      "property_aware_mean": 0.43636363636363634,
+      "property_unaware": {
+        "num_nodes": 0.25,
+        "num_edges": 0.29545454545454547,
+        "density": 0.3409090909090909,
+        "diameter": 0.25,
+        "radius": 0.3409090909090909
+      },
+      "property_unaware_mean": 0.2954545454545454
+    },
+    {
+      "defense": "pca",
+      "strength": 32,
+      "detail": {
+        "components": 32
+      },
+      "utility": 0.9772727272727273,
+      "property_aware": {
+        "num_nodes": 0.4090909090909091,
+        "num_edges": 0.29545454545454547,
+        "density": 0.36363636363636365,
+        "diameter": 0.4090909090909091,
+        "radius": 0.5681818181818182
+      },
+      "property_aware_mean": 0.40909090909090917,
+      "property_unaware": {
+        "num_nodes": 0.25,
+        "num_edges": 0.29545454545454547,
+        "density": 0.3409090909090909,
+        "diameter": 0.25,
+        "radius": 0.3409090909090909
+      },
+      "property_unaware_mean": 0.2954545454545454
+    },
+    {
+      "defense": "pca",
+      "strength": 8,
+      "detail": {
+        "components": 8
+      },
+      "utility": 1.0,
+      "property_aware": {
+        "num_nodes": 0.4090909090909091,
+        "num_edges": 0.45454545454545453,
+        "density": 0.3409090909090909,
+        "diameter": 0.2727272727272727,
+        "radius": 0.5681818181818182
+      },
+      "property_aware_mean": 0.40909090909090906,
+      "property_unaware": {
+        "num_nodes": 0.2727272727272727,
+        "num_edges": 0.29545454545454547,
+        "density": 0.36363636363636365,
+        "diameter": 0.25,
+        "radius": 0.38636363636363635
+      },
+      "property_unaware_mean": 0.3136363636363636
+    },
+    {
+      "defense": "quantize",
+      "strength": 8,
+      "detail": {
+        "bits": 8
+      },
+      "utility": 1.0,
+      "property_aware": {
+        "num_nodes": 0.38636363636363635,
+        "num_edges": 0.3181818181818182,
+        "density": 0.4772727272727273,
+        "diameter": 0.29545454545454547,
+        "radius": 0.5227272727272727
+      },
+      "property_aware_mean": 0.4,
+      "property_unaware": {
+        "num_nodes": 0.2727272727272727,
+        "num_edges": 0.29545454545454547,
+        "density": 0.36363636363636365,
+        "diameter": 0.25,
+        "radius": 0.36363636363636365
+      },
+      "property_unaware_mean": 0.3090909090909091
+    },
+    {
+      "defense": "quantize",
+      "strength": 4,
+      "detail": {
+        "bits": 4
+      },
+      "utility": 1.0,
+      "property_aware": {
+        "num_nodes": 0.4090909090909091,
+        "num_edges": 0.3181818181818182,
+        "density": 0.5681818181818182,
+        "diameter": 0.29545454545454547,
+        "radius": 0.5
+      },
+      "property_aware_mean": 0.41818181818181815,
+      "property_unaware": {
+        "num_nodes": 0.2727272727272727,
+        "num_edges": 0.29545454545454547,
+        "density": 0.3409090909090909,
+        "diameter": 0.25,
+        "radius": 0.36363636363636365
+      },
+      "property_unaware_mean": 0.3045454545454545
+    },
+    {
+      "defense": "quantize",
+      "strength": 1,
+      "detail": {
+        "bits": 1
+      },
+      "utility": 0.9772727272727273,
+      "property_aware": {
+        "num_nodes": 0.18181818181818182,
+        "num_edges": 0.25,
+        "density": 0.4772727272727273,
+        "diameter": 0.25,
+        "radius": 0.38636363636363635
+      },
+      "property_aware_mean": 0.3090909090909091,
+      "property_unaware": {
+        "num_nodes": 0.38636363636363635,
+        "num_edges": 0.25,
+        "density": 0.3409090909090909,
+        "diameter": 0.36363636363636365,
+        "radius": 0.6136363636363636
+      },
+      "property_unaware_mean": 0.39090909090909093
+    }
+  ],
+  "utility_budgets": {
+    "0.95": {
+      "defense": "laplace_absolute",
+      "strength": 1.0,
+      "detail": {
+        "scale": 1.0
+      },
+      "utility": 0.9318181818181818,
+      "property_aware": {
+        "num_nodes": 0.20454545454545456,
+        "num_edges": 0.25,
+        "density": 0.20454545454545456,
+        "diameter": 0.20454545454545456,
+        "radius": 0.45454545454545453
+      },
+      "property_aware_mean": 0.26363636363636367,
+      "property_unaware": {
+        "num_nodes": 0.2727272727272727,
+        "num_edges": 0.4090909090909091,
+        "density": 0.25,
+        "diameter": 0.36363636363636365,
+        "radius": 0.5227272727272727
+      },
+      "property_unaware_mean": 0.36363636363636365,
+      "budget": 0.95,
+      "utility_floor": 0.9284090909090909
+    },
+    "0.9": {
+      "defense": "laplace_absolute",
+      "strength": 1.0,
+      "detail": {
+        "scale": 1.0
+      },
+      "utility": 0.9318181818181818,
+      "property_aware": {
+        "num_nodes": 0.20454545454545456,
+        "num_edges": 0.25,
+        "density": 0.20454545454545456,
+        "diameter": 0.20454545454545456,
+        "radius": 0.45454545454545453
+      },
+      "property_aware_mean": 0.26363636363636367,
+      "property_unaware": {
+        "num_nodes": 0.2727272727272727,
+        "num_edges": 0.4090909090909091,
+        "density": 0.25,
+        "diameter": 0.36363636363636365,
+        "radius": 0.5227272727272727
+      },
+      "property_unaware_mean": 0.36363636363636365,
+      "budget": 0.9,
+      "utility_floor": 0.8795454545454546
+    },
+    "0.8": {
+      "defense": "laplace_absolute",
+      "strength": 1.0,
+      "detail": {
+        "scale": 1.0
+      },
+      "utility": 0.9318181818181818,
+      "property_aware": {
+        "num_nodes": 0.20454545454545456,
+        "num_edges": 0.25,
+        "density": 0.20454545454545456,
+        "diameter": 0.20454545454545456,
+        "radius": 0.45454545454545453
+      },
+      "property_aware_mean": 0.26363636363636367,
+      "property_unaware": {
+        "num_nodes": 0.2727272727272727,
+        "num_edges": 0.4090909090909091,
+        "density": 0.25,
+        "diameter": 0.36363636363636365,
+        "radius": 0.5227272727272727
+      },
+      "property_unaware_mean": 0.36363636363636365,
+      "budget": 0.8,
+      "utility_floor": 0.7818181818181819
+    }
+  },
+  "note": "Noise scales are not differential-privacy epsilons."
+}

@@ -1,0 +1,10 @@
+{
+  "wl_similarity": 0.14710485185572972,
+  "degree_cosine": 0.5964699271421446,
+  "clustering_cosine": 0.9629439435897165,
+  "betweenness_cosine": 0.7499709522198809,
+  "closeness_cosine": 0.28909988555859534,
+  "isomorphism_rate": 0.03333333333333333,
+  "num_graphs": 30,
+  "skipped": false
+}

@@ -1,0 +1,104 @@
+{
+  "seed": 42,
+  "datasets": [
+    "ENZYMES"
+  ],
+  "models": [
+    "mean_pool",
+    "diff_pool",
+    "mincut_pool"
+  ],
+  "max_nodes": 32,
+  "max_graphs": 314,
+  "batch_size": 16,
+  "target_epochs": 30,
+  "attack_epochs": 40,
+  "subgraph_epochs": 15,
+  "recon_epochs": 40,
+  "utility_epochs": 30,
+  "force_retrain": true,
+  "target_ratio": 0.4,
+  "shadow_ratio": 0.2,
+  "attack_train_ratio": 0.2,
+  "use_shadow": true,
+  "use_aux_loss": true,
+  "property_bins": [
+    2,
+    4,
+    6,
+    8
+  ],
+  "demo_bins": 4,
+  "subgraph_methods": [
+    "random_walk",
+    "snowball",
+    "forest_fire"
+  ],
+  "subgraph_node_ratio": 0.6,
+  "recon_max_nodes": 16,
+  "recon_max_graphs": 36,
+  "run_subgraph": true,
+  "run_recon": true,
+  "run_defense": true,
+  "defense_subgraph_models": [
+    "mean_pool"
+  ],
+  "defense_subgraph_grid": [
+    [
+      "laplace_absolute",
+      1.0
+    ],
+    [
+      "laplace",
+      1.0
+    ],
+    [
+      "gaussian",
+      1.0
+    ],
+    [
+      "pca",
+      16
+    ],
+    [
+      "quantize",
+      2
+    ]
+  ],
+  "utility_budgets": [
+    0.95,
+    0.9,
+    0.8
+  ],
+  "laplace_absolute_scales": [
+    0.0,
+    0.5,
+    1.0,
+    2.0,
+    5.0,
+    10.0
+  ],
+  "noise_multipliers": [
+    0.1,
+    0.25,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "pca_components": [
+    128,
+    64,
+    32,
+    16,
+    8
+  ],
+  "quant_bits": [
+    8,
+    4,
+    2,
+    1
+  ],
+  "hidden_channels": 64,
+  "num_threads": 4,
+  "notes": "Confirmed ENZYMES run on every graph with at most 32 nodes. Epochs are below the repository default of 100 because training is CPU-only. force_retrain ignores any shorter checkpoint from an earlier smoke run."
+}

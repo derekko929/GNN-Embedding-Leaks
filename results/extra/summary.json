@@ -1,0 +1,2902 @@
+{
+  "config": {
+    "seed": 42,
+    "datasets": [
+      "DD",
+      "OVCAR-8H"
+    ],
+    "models": [
+      "mean_pool",
+      "diff_pool",
+      "mincut_pool"
+    ],
+    "max_nodes": 80,
+    "max_graphs": 60,
+    "batch_size": 8,
+    "target_epochs": 5,
+    "attack_epochs": 12,
+    "subgraph_epochs": 3,
+    "recon_epochs": 12,
+    "utility_epochs": 12,
+    "target_ratio": 0.4,
+    "shadow_ratio": 0.2,
+    "attack_train_ratio": 0.2,
+    "use_shadow": true,
+    "use_aux_loss": true,
+    "property_bins": [
+      4
+    ],
+    "demo_bins": 4,
+    "subgraph_methods": [
+      "random_walk"
+    ],
+    "subgraph_node_ratio": 0.5,
+    "recon_max_nodes": 40,
+    "recon_max_graphs": 20,
+    "run_subgraph": true,
+    "run_recon": true,
+    "run_defense": true,
+    "defense_subgraph_models": [],
+    "defense_subgraph_grid": [],
+    "utility_budgets": [
+      0.9,
+      0.8
+    ],
+    "laplace_absolute_scales": [
+      0.0,
+      1.0,
+      5.0,
+      10.0
+    ],
+    "noise_multipliers": [
+      0.5,
+      1.0
+    ],
+    "pca_components": [
+      32,
+      8
+    ],
+    "quant_bits": [
+      4,
+      1
+    ],
+    "hidden_channels": 64,
+    "num_threads": 4,
+    "notes": "DD keeps graphs with at most 80 nodes, which is a small-graph slice of DD rather than the full TU set. OVCAR-8H is stratified across its two labels because a uniform draw of this size collapses to the majority label. Node features are truncated to 65 columns, as in the reference loader."
+  },
+  "runs": [
+    {
+      "dataset": "DD",
+      "model": "mean_pool",
+      "embedding_dim": 192,
+      "target_test_acc": 0.75,
+      "shadow_test_acc": 0.875,
+      "use_shadow": true,
+      "num_train_attack": 12,
+      "num_test_attack": 12,
+      "property": {
+        "4": {
+          "num_classes": 4,
+          "accuracy": {
+            "num_nodes": 0.0,
+            "num_edges": 0.0,
+            "density": 0.08333333333333333,
+            "diameter": 0.25,
+            "radius": 0.5833333333333334
+          },
+          "baseline": {
+            "num_nodes": {
+              "majority": 0.5,
+              "repository_mean_bucket": 0.0,
+              "repository_mean_bucket_train_denominator": 0.0
+            },
+            "num_edges": {
+              "majority": 0.5,
+              "repository_mean_bucket": 0.0,
+              "repository_mean_bucket_train_denominator": 0.0
+            },
+            "density": {
+              "majority": 0.16666666666666666,
+              "repository_mean_bucket": 0.0,
+              "repository_mean_bucket_train_denominator": 0.0
+            },
+            "diameter": {
+              "majority": 0.25,
+              "repository_mean_bucket": 0.08333333333333333,
+              "repository_mean_bucket_train_denominator": 0.08333333333333333
+            },
+            "radius": {
+              "majority": 0.5833333333333334,
+              "repository_mean_bucket": 0.16666666666666666,
+              "repository_mean_bucket_train_denominator": 0.16666666666666666
+            }
+          },
+          "bins": {
+            "num_nodes": [
+              53.0,
+              62.0,
+              65.0
+            ],
+            "num_edges": [
+              116.0,
+              129.0,
+              155.0
+            ],
+            "density": [
+              0.0711864406779661,
+              0.07936507936507936,
+              0.1066066066066066
+            ],
+            "diameter": [
+              8.0,
+              12.0,
+              14.0
+            ],
+            "radius": [
+              6.0,
+              6.0,
+              8.0
+            ]
+          },
+          "properties": [
+            "num_nodes",
+            "num_edges",
+            "density",
+            "diameter",
+            "radius"
+          ]
+        }
+      },
+      "subgraph": {
+        "random_walk": {
+          "accuracy": 0.5,
+          "roc_auc": 0.6319444444444444
+        }
+      },
+      "reconstruction": {
+        "skipped": true
+      },
+      "defense": {
+        "skipped": false,
+        "demo_bins": 4,
+        "clean_utility": 0.75,
+        "clean_property": {
+          "num_nodes": 0.0,
+          "num_edges": 0.0,
+          "density": 0.08333333333333333,
+          "diameter": 0.25,
+          "radius": 0.5833333333333334
+        },
+        "clean_property_mean": 0.18333333333333335,
+        "rows": [
+          {
+            "defense": "none",
+            "strength": 0.0,
+            "detail": {},
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.0,
+              "density": 0.08333333333333333,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_aware_mean": 0.18333333333333335,
+            "property_unaware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.0,
+              "density": 0.08333333333333333,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_unaware_mean": 0.18333333333333335
+          },
+          {
+            "defense": "laplace_absolute",
+            "strength": 0.0,
+            "detail": {
+              "scale": 0.0
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.0,
+              "density": 0.08333333333333333,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_aware_mean": 0.18333333333333335,
+            "property_unaware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.0,
+              "density": 0.08333333333333333,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_unaware_mean": 0.18333333333333335
+          },
+          {
+            "defense": "laplace_absolute",
+            "strength": 1.0,
+            "detail": {
+              "scale": 1.0
+            },
+            "utility": 0.5833333333333334,
+            "property_aware": {
+              "num_nodes": 0.3333333333333333,
+              "num_edges": 0.4166666666666667,
+              "density": 0.4166666666666667,
+              "diameter": 0.16666666666666666,
+              "radius": 0.5
+            },
+            "property_aware_mean": 0.3666666666666667,
+            "property_unaware": {
+              "num_nodes": 0.16666666666666666,
+              "num_edges": 0.4166666666666667,
+              "density": 0.25,
+              "diameter": 0.25,
+              "radius": 0.4166666666666667
+            },
+            "property_unaware_mean": 0.30000000000000004
+          },
+          {
+            "defense": "laplace_absolute",
+            "strength": 5.0,
+            "detail": {
+              "scale": 5.0
+            },
+            "utility": 0.8333333333333334,
+            "property_aware": {
+              "num_nodes": 0.08333333333333333,
+              "num_edges": 0.08333333333333333,
+              "density": 0.08333333333333333,
+              "diameter": 0.25,
+              "radius": 0.5
+            },
+            "property_aware_mean": 0.2,
+            "property_unaware": {
+              "num_nodes": 0.3333333333333333,
+              "num_edges": 0.5,
+              "density": 0.25,
+              "diameter": 0.25,
+              "radius": 0.25
+            },
+            "property_unaware_mean": 0.31666666666666665
+          },
+          {
+            "defense": "laplace_absolute",
+            "strength": 10.0,
+            "detail": {
+              "scale": 10.0
+            },
+            "utility": 0.4166666666666667,
+            "property_aware": {
+              "num_nodes": 0.16666666666666666,
+              "num_edges": 0.4166666666666667,
+              "density": 0.3333333333333333,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_aware_mean": 0.33333333333333337,
+            "property_unaware": {
+              "num_nodes": 0.4166666666666667,
+              "num_edges": 0.4166666666666667,
+              "density": 0.25,
+              "diameter": 0.25,
+              "radius": 0.16666666666666666
+            },
+            "property_unaware_mean": 0.30000000000000004
+          },
+          {
+            "defense": "laplace",
+            "strength": 0.5,
+            "detail": {
+              "scale": 0.03254262744210484
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.0,
+              "density": 0.4166666666666667,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_aware_mean": 0.25,
+            "property_unaware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.0,
+              "density": 0.25,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_unaware_mean": 0.2166666666666667
+          },
+          {
+            "defense": "gaussian",
+            "strength": 0.5,
+            "detail": {
+              "std": 0.03254262744210484
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.0,
+              "density": 0.3333333333333333,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_aware_mean": 0.2333333333333333,
+            "property_unaware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.0,
+              "density": 0.16666666666666666,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_unaware_mean": 0.2
+          },
+          {
+            "defense": "laplace",
+            "strength": 1.0,
+            "detail": {
+              "scale": 0.06508525488420969
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.0,
+              "density": 0.25,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_aware_mean": 0.2166666666666667,
+            "property_unaware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.08333333333333333,
+              "density": 0.4166666666666667,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_unaware_mean": 0.2666666666666667
+          },
+          {
+            "defense": "gaussian",
+            "strength": 1.0,
+            "detail": {
+              "std": 0.06508525488420969
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.0,
+              "density": 0.5833333333333334,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_aware_mean": 0.2833333333333333,
+            "property_unaware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.0,
+              "density": 0.3333333333333333,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_unaware_mean": 0.2333333333333333
+          },
+          {
+            "defense": "pca",
+            "strength": 32,
+            "detail": {
+              "components": 24
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.0,
+              "density": 0.16666666666666666,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_aware_mean": 0.2,
+            "property_unaware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.0,
+              "density": 0.08333333333333333,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_unaware_mean": 0.18333333333333335
+          },
+          {
+            "defense": "pca",
+            "strength": 8,
+            "detail": {
+              "components": 8
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.0,
+              "density": 0.16666666666666666,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_aware_mean": 0.2,
+            "property_unaware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.0,
+              "density": 0.08333333333333333,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_unaware_mean": 0.18333333333333335
+          },
+          {
+            "defense": "quantize",
+            "strength": 4,
+            "detail": {
+              "bits": 4
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.0,
+              "density": 0.16666666666666666,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_aware_mean": 0.2,
+            "property_unaware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.0,
+              "density": 0.08333333333333333,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_unaware_mean": 0.18333333333333335
+          },
+          {
+            "defense": "quantize",
+            "strength": 1,
+            "detail": {
+              "bits": 1
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.0,
+              "density": 0.16666666666666666,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_aware_mean": 0.2,
+            "property_unaware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.0,
+              "density": 0.16666666666666666,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_unaware_mean": 0.2
+          }
+        ],
+        "utility_budgets": {
+          "0.9": {
+            "defense": "laplace_absolute",
+            "strength": 0.0,
+            "detail": {
+              "scale": 0.0
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.0,
+              "density": 0.08333333333333333,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_aware_mean": 0.18333333333333335,
+            "property_unaware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.0,
+              "density": 0.08333333333333333,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_unaware_mean": 0.18333333333333335,
+            "budget": 0.9,
+            "utility_floor": 0.675
+          },
+          "0.8": {
+            "defense": "laplace_absolute",
+            "strength": 0.0,
+            "detail": {
+              "scale": 0.0
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.0,
+              "density": 0.08333333333333333,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_aware_mean": 0.18333333333333335,
+            "property_unaware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.0,
+              "density": 0.08333333333333333,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_unaware_mean": 0.18333333333333335,
+            "budget": 0.8,
+            "utility_floor": 0.6000000000000001
+          }
+        },
+        "note": "Noise scales are not differential-privacy epsilons."
+      }
+    },
+    {
+      "dataset": "DD",
+      "model": "diff_pool",
+      "embedding_dim": 192,
+      "target_test_acc": 0.75,
+      "shadow_test_acc": 0.875,
+      "use_shadow": true,
+      "num_train_attack": 12,
+      "num_test_attack": 12,
+      "property": {
+        "4": {
+          "num_classes": 4,
+          "accuracy": {
+            "num_nodes": 0.5,
+            "num_edges": 0.16666666666666666,
+            "density": 0.3333333333333333,
+            "diameter": 0.5,
+            "radius": 0.5833333333333334
+          },
+          "baseline": {
+            "num_nodes": {
+              "majority": 0.5,
+              "repository_mean_bucket": 0.0,
+              "repository_mean_bucket_train_denominator": 0.0
+            },
+            "num_edges": {
+              "majority": 0.5,
+              "repository_mean_bucket": 0.0,
+              "repository_mean_bucket_train_denominator": 0.0
+            },
+            "density": {
+              "majority": 0.16666666666666666,
+              "repository_mean_bucket": 0.0,
+              "repository_mean_bucket_train_denominator": 0.0
+            },
+            "diameter": {
+              "majority": 0.25,
+              "repository_mean_bucket": 0.08333333333333333,
+              "repository_mean_bucket_train_denominator": 0.08333333333333333
+            },
+            "radius": {
+              "majority": 0.5833333333333334,
+              "repository_mean_bucket": 0.16666666666666666,
+              "repository_mean_bucket_train_denominator": 0.16666666666666666
+            }
+          },
+          "bins": {
+            "num_nodes": [
+              53.0,
+              62.0,
+              65.0
+            ],
+            "num_edges": [
+              116.0,
+              129.0,
+              155.0
+            ],
+            "density": [
+              0.0711864406779661,
+              0.07936507936507936,
+              0.1066066066066066
+            ],
+            "diameter": [
+              8.0,
+              12.0,
+              14.0
+            ],
+            "radius": [
+              6.0,
+              6.0,
+              8.0
+            ]
+          },
+          "properties": [
+            "num_nodes",
+            "num_edges",
+            "density",
+            "diameter",
+            "radius"
+          ]
+        }
+      },
+      "subgraph": {
+        "random_walk": {
+          "accuracy": 0.5,
+          "roc_auc": 0.548611111111111
+        }
+      },
+      "reconstruction": {
+        "skipped": true
+      },
+      "defense": {
+        "skipped": false,
+        "demo_bins": 4,
+        "clean_utility": 0.75,
+        "clean_property": {
+          "num_nodes": 0.5,
+          "num_edges": 0.16666666666666666,
+          "density": 0.3333333333333333,
+          "diameter": 0.5,
+          "radius": 0.5833333333333334
+        },
+        "clean_property_mean": 0.4166666666666667,
+        "rows": [
+          {
+            "defense": "none",
+            "strength": 0.0,
+            "detail": {},
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.5,
+              "num_edges": 0.16666666666666666,
+              "density": 0.3333333333333333,
+              "diameter": 0.5,
+              "radius": 0.5833333333333334
+            },
+            "property_aware_mean": 0.4166666666666667,
+            "property_unaware": {
+              "num_nodes": 0.5,
+              "num_edges": 0.16666666666666666,
+              "density": 0.3333333333333333,
+              "diameter": 0.5,
+              "radius": 0.5833333333333334
+            },
+            "property_unaware_mean": 0.4166666666666667
+          },
+          {
+            "defense": "laplace_absolute",
+            "strength": 0.0,
+            "detail": {
+              "scale": 0.0
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.5,
+              "num_edges": 0.16666666666666666,
+              "density": 0.3333333333333333,
+              "diameter": 0.5,
+              "radius": 0.5833333333333334
+            },
+            "property_aware_mean": 0.4166666666666667,
+            "property_unaware": {
+              "num_nodes": 0.5,
+              "num_edges": 0.16666666666666666,
+              "density": 0.3333333333333333,
+              "diameter": 0.5,
+              "radius": 0.5833333333333334
+            },
+            "property_unaware_mean": 0.4166666666666667
+          },
+          {
+            "defense": "laplace_absolute",
+            "strength": 1.0,
+            "detail": {
+              "scale": 1.0
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.4166666666666667,
+              "density": 0.4166666666666667,
+              "diameter": 0.16666666666666666,
+              "radius": 0.5
+            },
+            "property_aware_mean": 0.35000000000000003,
+            "property_unaware": {
+              "num_nodes": 0.5833333333333334,
+              "num_edges": 0.4166666666666667,
+              "density": 0.4166666666666667,
+              "diameter": 0.25,
+              "radius": 0.3333333333333333
+            },
+            "property_unaware_mean": 0.4
+          },
+          {
+            "defense": "laplace_absolute",
+            "strength": 5.0,
+            "detail": {
+              "scale": 5.0
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.08333333333333333,
+              "num_edges": 0.0,
+              "density": 0.08333333333333333,
+              "diameter": 0.16666666666666666,
+              "radius": 0.5
+            },
+            "property_aware_mean": 0.16666666666666666,
+            "property_unaware": {
+              "num_nodes": 0.4166666666666667,
+              "num_edges": 0.4166666666666667,
+              "density": 0.25,
+              "diameter": 0.25,
+              "radius": 0.5
+            },
+            "property_unaware_mean": 0.3666666666666667
+          },
+          {
+            "defense": "laplace_absolute",
+            "strength": 10.0,
+            "detail": {
+              "scale": 10.0
+            },
+            "utility": 0.4166666666666667,
+            "property_aware": {
+              "num_nodes": 0.16666666666666666,
+              "num_edges": 0.4166666666666667,
+              "density": 0.16666666666666666,
+              "diameter": 0.5,
+              "radius": 0.4166666666666667
+            },
+            "property_aware_mean": 0.33333333333333337,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.25,
+              "density": 0.25,
+              "diameter": 0.3333333333333333,
+              "radius": 0.0
+            },
+            "property_unaware_mean": 0.21666666666666665
+          },
+          {
+            "defense": "laplace",
+            "strength": 0.5,
+            "detail": {
+              "scale": 0.4073525076202557
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.08333333333333333,
+              "num_edges": 0.08333333333333333,
+              "density": 0.5,
+              "diameter": 0.3333333333333333,
+              "radius": 0.4166666666666667
+            },
+            "property_aware_mean": 0.2833333333333333,
+            "property_unaware": {
+              "num_nodes": 0.5,
+              "num_edges": 0.16666666666666666,
+              "density": 0.3333333333333333,
+              "diameter": 0.5,
+              "radius": 0.5833333333333334
+            },
+            "property_unaware_mean": 0.4166666666666667
+          },
+          {
+            "defense": "gaussian",
+            "strength": 0.5,
+            "detail": {
+              "std": 0.4073525076202557
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.16666666666666666,
+              "num_edges": 0.4166666666666667,
+              "density": 0.3333333333333333,
+              "diameter": 0.3333333333333333,
+              "radius": 0.3333333333333333
+            },
+            "property_aware_mean": 0.31666666666666665,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.16666666666666666,
+              "density": 0.3333333333333333,
+              "diameter": 0.5,
+              "radius": 0.5
+            },
+            "property_unaware_mean": 0.35
+          },
+          {
+            "defense": "laplace",
+            "strength": 1.0,
+            "detail": {
+              "scale": 0.8147050152405114
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.5,
+              "density": 0.25,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_aware_mean": 0.3666666666666667,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.4166666666666667,
+              "density": 0.3333333333333333,
+              "diameter": 0.3333333333333333,
+              "radius": 0.25
+            },
+            "property_unaware_mean": 0.31666666666666665
+          },
+          {
+            "defense": "gaussian",
+            "strength": 1.0,
+            "detail": {
+              "std": 0.8147050152405114
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.08333333333333333,
+              "num_edges": 0.0,
+              "density": 0.3333333333333333,
+              "diameter": 0.16666666666666666,
+              "radius": 0.5833333333333334
+            },
+            "property_aware_mean": 0.2333333333333333,
+            "property_unaware": {
+              "num_nodes": 0.4166666666666667,
+              "num_edges": 0.4166666666666667,
+              "density": 0.3333333333333333,
+              "diameter": 0.3333333333333333,
+              "radius": 0.16666666666666666
+            },
+            "property_unaware_mean": 0.33333333333333337
+          },
+          {
+            "defense": "pca",
+            "strength": 32,
+            "detail": {
+              "components": 24
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.5,
+              "num_edges": 0.5,
+              "density": 0.3333333333333333,
+              "diameter": 0.5,
+              "radius": 0.5833333333333334
+            },
+            "property_aware_mean": 0.4833333333333333,
+            "property_unaware": {
+              "num_nodes": 0.5,
+              "num_edges": 0.16666666666666666,
+              "density": 0.3333333333333333,
+              "diameter": 0.5,
+              "radius": 0.5833333333333334
+            },
+            "property_unaware_mean": 0.4166666666666667
+          },
+          {
+            "defense": "pca",
+            "strength": 8,
+            "detail": {
+              "components": 8
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.5,
+              "num_edges": 0.5,
+              "density": 0.3333333333333333,
+              "diameter": 0.5,
+              "radius": 0.5833333333333334
+            },
+            "property_aware_mean": 0.4833333333333333,
+            "property_unaware": {
+              "num_nodes": 0.5,
+              "num_edges": 0.16666666666666666,
+              "density": 0.3333333333333333,
+              "diameter": 0.5,
+              "radius": 0.5833333333333334
+            },
+            "property_unaware_mean": 0.4166666666666667
+          },
+          {
+            "defense": "quantize",
+            "strength": 4,
+            "detail": {
+              "bits": 4
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.5,
+              "num_edges": 0.08333333333333333,
+              "density": 0.4166666666666667,
+              "diameter": 0.5,
+              "radius": 0.5833333333333334
+            },
+            "property_aware_mean": 0.4166666666666667,
+            "property_unaware": {
+              "num_nodes": 0.5,
+              "num_edges": 0.16666666666666666,
+              "density": 0.3333333333333333,
+              "diameter": 0.5,
+              "radius": 0.5833333333333334
+            },
+            "property_unaware_mean": 0.4166666666666667
+          },
+          {
+            "defense": "quantize",
+            "strength": 1,
+            "detail": {
+              "bits": 1
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.5,
+              "num_edges": 0.16666666666666666,
+              "density": 0.3333333333333333,
+              "diameter": 0.5,
+              "radius": 0.5833333333333334
+            },
+            "property_aware_mean": 0.4166666666666667,
+            "property_unaware": {
+              "num_nodes": 0.4166666666666667,
+              "num_edges": 0.16666666666666666,
+              "density": 0.3333333333333333,
+              "diameter": 0.5,
+              "radius": 0.3333333333333333
+            },
+            "property_unaware_mean": 0.35
+          }
+        ],
+        "utility_budgets": {
+          "0.9": {
+            "defense": "laplace_absolute",
+            "strength": 5.0,
+            "detail": {
+              "scale": 5.0
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.08333333333333333,
+              "num_edges": 0.0,
+              "density": 0.08333333333333333,
+              "diameter": 0.16666666666666666,
+              "radius": 0.5
+            },
+            "property_aware_mean": 0.16666666666666666,
+            "property_unaware": {
+              "num_nodes": 0.4166666666666667,
+              "num_edges": 0.4166666666666667,
+              "density": 0.25,
+              "diameter": 0.25,
+              "radius": 0.5
+            },
+            "property_unaware_mean": 0.3666666666666667,
+            "budget": 0.9,
+            "utility_floor": 0.675
+          },
+          "0.8": {
+            "defense": "laplace_absolute",
+            "strength": 5.0,
+            "detail": {
+              "scale": 5.0
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.08333333333333333,
+              "num_edges": 0.0,
+              "density": 0.08333333333333333,
+              "diameter": 0.16666666666666666,
+              "radius": 0.5
+            },
+            "property_aware_mean": 0.16666666666666666,
+            "property_unaware": {
+              "num_nodes": 0.4166666666666667,
+              "num_edges": 0.4166666666666667,
+              "density": 0.25,
+              "diameter": 0.25,
+              "radius": 0.5
+            },
+            "property_unaware_mean": 0.3666666666666667,
+            "budget": 0.8,
+            "utility_floor": 0.6000000000000001
+          }
+        },
+        "note": "Noise scales are not differential-privacy epsilons."
+      }
+    },
+    {
+      "dataset": "DD",
+      "model": "mincut_pool",
+      "embedding_dim": 192,
+      "target_test_acc": 0.75,
+      "shadow_test_acc": 0.125,
+      "use_shadow": true,
+      "num_train_attack": 12,
+      "num_test_attack": 12,
+      "property": {
+        "4": {
+          "num_classes": 4,
+          "accuracy": {
+            "num_nodes": 0.0,
+            "num_edges": 0.0,
+            "density": 0.3333333333333333,
+            "diameter": 0.25,
+            "radius": 0.5833333333333334
+          },
+          "baseline": {
+            "num_nodes": {
+              "majority": 0.5,
+              "repository_mean_bucket": 0.0,
+              "repository_mean_bucket_train_denominator": 0.0
+            },
+            "num_edges": {
+              "majority": 0.5,
+              "repository_mean_bucket": 0.0,
+              "repository_mean_bucket_train_denominator": 0.0
+            },
+            "density": {
+              "majority": 0.16666666666666666,
+              "repository_mean_bucket": 0.0,
+              "repository_mean_bucket_train_denominator": 0.0
+            },
+            "diameter": {
+              "majority": 0.25,
+              "repository_mean_bucket": 0.08333333333333333,
+              "repository_mean_bucket_train_denominator": 0.08333333333333333
+            },
+            "radius": {
+              "majority": 0.5833333333333334,
+              "repository_mean_bucket": 0.16666666666666666,
+              "repository_mean_bucket_train_denominator": 0.16666666666666666
+            }
+          },
+          "bins": {
+            "num_nodes": [
+              53.0,
+              62.0,
+              65.0
+            ],
+            "num_edges": [
+              116.0,
+              129.0,
+              155.0
+            ],
+            "density": [
+              0.0711864406779661,
+              0.07936507936507936,
+              0.1066066066066066
+            ],
+            "diameter": [
+              8.0,
+              12.0,
+              14.0
+            ],
+            "radius": [
+              6.0,
+              6.0,
+              8.0
+            ]
+          },
+          "properties": [
+            "num_nodes",
+            "num_edges",
+            "density",
+            "diameter",
+            "radius"
+          ]
+        }
+      },
+      "subgraph": {
+        "random_walk": {
+          "accuracy": 0.4583333333333333,
+          "roc_auc": 0.4722222222222222
+        }
+      },
+      "reconstruction": {
+        "skipped": true
+      },
+      "defense": {
+        "skipped": false,
+        "demo_bins": 4,
+        "clean_utility": 0.75,
+        "clean_property": {
+          "num_nodes": 0.0,
+          "num_edges": 0.0,
+          "density": 0.3333333333333333,
+          "diameter": 0.25,
+          "radius": 0.5833333333333334
+        },
+        "clean_property_mean": 0.2333333333333333,
+        "rows": [
+          {
+            "defense": "none",
+            "strength": 0.0,
+            "detail": {},
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.0,
+              "density": 0.3333333333333333,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_aware_mean": 0.2333333333333333,
+            "property_unaware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.0,
+              "density": 0.3333333333333333,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_unaware_mean": 0.2333333333333333
+          },
+          {
+            "defense": "laplace_absolute",
+            "strength": 0.0,
+            "detail": {
+              "scale": 0.0
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.0,
+              "density": 0.3333333333333333,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_aware_mean": 0.2333333333333333,
+            "property_unaware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.0,
+              "density": 0.3333333333333333,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_unaware_mean": 0.2333333333333333
+          },
+          {
+            "defense": "laplace_absolute",
+            "strength": 1.0,
+            "detail": {
+              "scale": 1.0
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.3333333333333333,
+              "num_edges": 0.4166666666666667,
+              "density": 0.3333333333333333,
+              "diameter": 0.16666666666666666,
+              "radius": 0.5
+            },
+            "property_aware_mean": 0.35,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.5,
+              "density": 0.4166666666666667,
+              "diameter": 0.4166666666666667,
+              "radius": 0.5833333333333334
+            },
+            "property_unaware_mean": 0.4333333333333334
+          },
+          {
+            "defense": "laplace_absolute",
+            "strength": 5.0,
+            "detail": {
+              "scale": 5.0
+            },
+            "utility": 0.8333333333333334,
+            "property_aware": {
+              "num_nodes": 0.08333333333333333,
+              "num_edges": 0.0,
+              "density": 0.16666666666666666,
+              "diameter": 0.16666666666666666,
+              "radius": 0.5
+            },
+            "property_aware_mean": 0.18333333333333332,
+            "property_unaware": {
+              "num_nodes": 0.3333333333333333,
+              "num_edges": 0.5,
+              "density": 0.4166666666666667,
+              "diameter": 0.4166666666666667,
+              "radius": 0.4166666666666667
+            },
+            "property_unaware_mean": 0.4166666666666667
+          },
+          {
+            "defense": "laplace_absolute",
+            "strength": 10.0,
+            "detail": {
+              "scale": 10.0
+            },
+            "utility": 0.4166666666666667,
+            "property_aware": {
+              "num_nodes": 0.08333333333333333,
+              "num_edges": 0.4166666666666667,
+              "density": 0.3333333333333333,
+              "diameter": 0.4166666666666667,
+              "radius": 0.4166666666666667
+            },
+            "property_aware_mean": 0.33333333333333337,
+            "property_unaware": {
+              "num_nodes": 0.4166666666666667,
+              "num_edges": 0.16666666666666666,
+              "density": 0.08333333333333333,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_unaware_mean": 0.2833333333333333
+          },
+          {
+            "defense": "laplace",
+            "strength": 0.5,
+            "detail": {
+              "scale": 0.16939600048978345
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.08333333333333333,
+              "density": 0.25,
+              "diameter": 0.0,
+              "radius": 0.5833333333333334
+            },
+            "property_aware_mean": 0.18333333333333335,
+            "property_unaware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.08333333333333333,
+              "density": 0.3333333333333333,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_unaware_mean": 0.25
+          },
+          {
+            "defense": "gaussian",
+            "strength": 0.5,
+            "detail": {
+              "std": 0.16939600048978345
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.0,
+              "density": 0.16666666666666666,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_aware_mean": 0.2,
+            "property_unaware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.0,
+              "density": 0.3333333333333333,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_unaware_mean": 0.2333333333333333
+          },
+          {
+            "defense": "laplace",
+            "strength": 1.0,
+            "detail": {
+              "scale": 0.3387920009795669
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.08333333333333333,
+              "num_edges": 0.16666666666666666,
+              "density": 0.4166666666666667,
+              "diameter": 0.3333333333333333,
+              "radius": 0.5833333333333334
+            },
+            "property_aware_mean": 0.3166666666666667,
+            "property_unaware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.25,
+              "density": 0.3333333333333333,
+              "diameter": 0.4166666666666667,
+              "radius": 0.5833333333333334
+            },
+            "property_unaware_mean": 0.3166666666666667
+          },
+          {
+            "defense": "gaussian",
+            "strength": 1.0,
+            "detail": {
+              "std": 0.3387920009795669
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.08333333333333333,
+              "num_edges": 0.16666666666666666,
+              "density": 0.3333333333333333,
+              "diameter": 0.4166666666666667,
+              "radius": 0.5833333333333334
+            },
+            "property_aware_mean": 0.3166666666666667,
+            "property_unaware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.08333333333333333,
+              "density": 0.3333333333333333,
+              "diameter": 0.4166666666666667,
+              "radius": 0.5833333333333334
+            },
+            "property_unaware_mean": 0.2833333333333333
+          },
+          {
+            "defense": "pca",
+            "strength": 32,
+            "detail": {
+              "components": 24
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.5,
+              "num_edges": 0.5,
+              "density": 0.5,
+              "diameter": 0.5,
+              "radius": 0.5833333333333334
+            },
+            "property_aware_mean": 0.5166666666666667,
+            "property_unaware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.0,
+              "density": 0.3333333333333333,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_unaware_mean": 0.2333333333333333
+          },
+          {
+            "defense": "pca",
+            "strength": 8,
+            "detail": {
+              "components": 8
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.5,
+              "num_edges": 0.5,
+              "density": 0.5,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_aware_mean": 0.4666666666666667,
+            "property_unaware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.0,
+              "density": 0.3333333333333333,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_unaware_mean": 0.2333333333333333
+          },
+          {
+            "defense": "quantize",
+            "strength": 4,
+            "detail": {
+              "bits": 4
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.5,
+              "num_edges": 0.5,
+              "density": 0.5,
+              "diameter": 0.5,
+              "radius": 0.5833333333333334
+            },
+            "property_aware_mean": 0.5166666666666667,
+            "property_unaware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.0,
+              "density": 0.3333333333333333,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_unaware_mean": 0.2333333333333333
+          },
+          {
+            "defense": "quantize",
+            "strength": 1,
+            "detail": {
+              "bits": 1
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.5,
+              "num_edges": 0.5,
+              "density": 0.5,
+              "diameter": 0.4166666666666667,
+              "radius": 0.5833333333333334
+            },
+            "property_aware_mean": 0.5,
+            "property_unaware": {
+              "num_nodes": 0.0,
+              "num_edges": 0.0,
+              "density": 0.3333333333333333,
+              "diameter": 0.25,
+              "radius": 0.5833333333333334
+            },
+            "property_unaware_mean": 0.2333333333333333
+          }
+        ],
+        "utility_budgets": {
+          "0.9": {
+            "defense": "laplace_absolute",
+            "strength": 5.0,
+            "detail": {
+              "scale": 5.0
+            },
+            "utility": 0.8333333333333334,
+            "property_aware": {
+              "num_nodes": 0.08333333333333333,
+              "num_edges": 0.0,
+              "density": 0.16666666666666666,
+              "diameter": 0.16666666666666666,
+              "radius": 0.5
+            },
+            "property_aware_mean": 0.18333333333333332,
+            "property_unaware": {
+              "num_nodes": 0.3333333333333333,
+              "num_edges": 0.5,
+              "density": 0.4166666666666667,
+              "diameter": 0.4166666666666667,
+              "radius": 0.4166666666666667
+            },
+            "property_unaware_mean": 0.4166666666666667,
+            "budget": 0.9,
+            "utility_floor": 0.675
+          },
+          "0.8": {
+            "defense": "laplace_absolute",
+            "strength": 5.0,
+            "detail": {
+              "scale": 5.0
+            },
+            "utility": 0.8333333333333334,
+            "property_aware": {
+              "num_nodes": 0.08333333333333333,
+              "num_edges": 0.0,
+              "density": 0.16666666666666666,
+              "diameter": 0.16666666666666666,
+              "radius": 0.5
+            },
+            "property_aware_mean": 0.18333333333333332,
+            "property_unaware": {
+              "num_nodes": 0.3333333333333333,
+              "num_edges": 0.5,
+              "density": 0.4166666666666667,
+              "diameter": 0.4166666666666667,
+              "radius": 0.4166666666666667
+            },
+            "property_unaware_mean": 0.4166666666666667,
+            "budget": 0.8,
+            "utility_floor": 0.6000000000000001
+          }
+        },
+        "note": "Noise scales are not differential-privacy epsilons."
+      }
+    },
+    {
+      "dataset": "OVCAR-8H",
+      "model": "mean_pool",
+      "embedding_dim": 192,
+      "target_test_acc": 0.5,
+      "shadow_test_acc": 0.4583333333333333,
+      "use_shadow": true,
+      "num_train_attack": 12,
+      "num_test_attack": 12,
+      "property": {
+        "4": {
+          "num_classes": 4,
+          "accuracy": {
+            "num_nodes": 0.25,
+            "num_edges": 0.3333333333333333,
+            "density": 0.25,
+            "diameter": 0.4166666666666667,
+            "radius": 0.3333333333333333
+          },
+          "baseline": {
+            "num_nodes": {
+              "majority": 0.16666666666666666,
+              "repository_mean_bucket": 0.25,
+              "repository_mean_bucket_train_denominator": 0.25
+            },
+            "num_edges": {
+              "majority": 0.3333333333333333,
+              "repository_mean_bucket": 0.25,
+              "repository_mean_bucket_train_denominator": 0.25
+            },
+            "density": {
+              "majority": 0.16666666666666666,
+              "repository_mean_bucket": 0.25,
+              "repository_mean_bucket_train_denominator": 0.25
+            },
+            "diameter": {
+              "majority": 0.4166666666666667,
+              "repository_mean_bucket": 0.25,
+              "repository_mean_bucket_train_denominator": 0.25
+            },
+            "radius": {
+              "majority": 0.4166666666666667,
+              "repository_mean_bucket": 0.25,
+              "repository_mean_bucket_train_denominator": 0.25
+            }
+          },
+          "bins": {
+            "num_nodes": [
+              45.0,
+              52.0,
+              64.0
+            ],
+            "num_edges": [
+              49.0,
+              56.0,
+              65.0
+            ],
+            "density": [
+              0.033282130056323606,
+              0.042352941176470586,
+              0.05094130675526024
+            ],
+            "diameter": [
+              13.0,
+              14.0,
+              16.0
+            ],
+            "radius": [
+              7.0,
+              7.0,
+              8.0
+            ]
+          },
+          "properties": [
+            "num_nodes",
+            "num_edges",
+            "density",
+            "diameter",
+            "radius"
+          ]
+        }
+      },
+      "subgraph": {
+        "random_walk": {
+          "accuracy": 0.5,
+          "roc_auc": 0.45833333333333337
+        }
+      },
+      "reconstruction": {
+        "skipped": true
+      },
+      "defense": {
+        "skipped": false,
+        "demo_bins": 4,
+        "clean_utility": 0.5,
+        "clean_property": {
+          "num_nodes": 0.25,
+          "num_edges": 0.3333333333333333,
+          "density": 0.25,
+          "diameter": 0.4166666666666667,
+          "radius": 0.3333333333333333
+        },
+        "clean_property_mean": 0.31666666666666665,
+        "rows": [
+          {
+            "defense": "none",
+            "strength": 0.0,
+            "detail": {},
+            "utility": 0.5,
+            "property_aware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.3333333333333333,
+              "density": 0.25,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_aware_mean": 0.31666666666666665,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.3333333333333333,
+              "density": 0.25,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_unaware_mean": 0.31666666666666665
+          },
+          {
+            "defense": "laplace_absolute",
+            "strength": 0.0,
+            "detail": {
+              "scale": 0.0
+            },
+            "utility": 0.5,
+            "property_aware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.3333333333333333,
+              "density": 0.25,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_aware_mean": 0.31666666666666665,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.3333333333333333,
+              "density": 0.25,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_unaware_mean": 0.31666666666666665
+          },
+          {
+            "defense": "laplace_absolute",
+            "strength": 1.0,
+            "detail": {
+              "scale": 1.0
+            },
+            "utility": 0.3333333333333333,
+            "property_aware": {
+              "num_nodes": 0.3333333333333333,
+              "num_edges": 0.08333333333333333,
+              "density": 0.16666666666666666,
+              "diameter": 0.4166666666666667,
+              "radius": 0.4166666666666667
+            },
+            "property_aware_mean": 0.2833333333333333,
+            "property_unaware": {
+              "num_nodes": 0.08333333333333333,
+              "num_edges": 0.25,
+              "density": 0.3333333333333333,
+              "diameter": 0.4166666666666667,
+              "radius": 0.4166666666666667
+            },
+            "property_unaware_mean": 0.3
+          },
+          {
+            "defense": "laplace_absolute",
+            "strength": 5.0,
+            "detail": {
+              "scale": 5.0
+            },
+            "utility": 0.16666666666666666,
+            "property_aware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.08333333333333333,
+              "density": 0.3333333333333333,
+              "diameter": 0.25,
+              "radius": 0.3333333333333333
+            },
+            "property_aware_mean": 0.25,
+            "property_unaware": {
+              "num_nodes": 0.08333333333333333,
+              "num_edges": 0.08333333333333333,
+              "density": 0.25,
+              "diameter": 0.4166666666666667,
+              "radius": 0.4166666666666667
+            },
+            "property_unaware_mean": 0.25
+          },
+          {
+            "defense": "laplace_absolute",
+            "strength": 10.0,
+            "detail": {
+              "scale": 10.0
+            },
+            "utility": 0.25,
+            "property_aware": {
+              "num_nodes": 0.08333333333333333,
+              "num_edges": 0.16666666666666666,
+              "density": 0.16666666666666666,
+              "diameter": 0.25,
+              "radius": 0.16666666666666666
+            },
+            "property_aware_mean": 0.16666666666666666,
+            "property_unaware": {
+              "num_nodes": 0.3333333333333333,
+              "num_edges": 0.25,
+              "density": 0.3333333333333333,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_unaware_mean": 0.3333333333333333
+          },
+          {
+            "defense": "laplace",
+            "strength": 0.5,
+            "detail": {
+              "scale": 0.029157445216243038
+            },
+            "utility": 0.5,
+            "property_aware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.3333333333333333,
+              "density": 0.16666666666666666,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_aware_mean": 0.29999999999999993,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.3333333333333333,
+              "density": 0.5833333333333334,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_unaware_mean": 0.3833333333333333
+          },
+          {
+            "defense": "gaussian",
+            "strength": 0.5,
+            "detail": {
+              "std": 0.029157445216243038
+            },
+            "utility": 0.5,
+            "property_aware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.3333333333333333,
+              "density": 0.16666666666666666,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_aware_mean": 0.29999999999999993,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.3333333333333333,
+              "density": 0.08333333333333333,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_unaware_mean": 0.2833333333333333
+          },
+          {
+            "defense": "laplace",
+            "strength": 1.0,
+            "detail": {
+              "scale": 0.058314890432486076
+            },
+            "utility": 0.5833333333333334,
+            "property_aware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.3333333333333333,
+              "density": 0.16666666666666666,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_aware_mean": 0.29999999999999993,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.3333333333333333,
+              "density": 0.4166666666666667,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_unaware_mean": 0.35
+          },
+          {
+            "defense": "gaussian",
+            "strength": 1.0,
+            "detail": {
+              "std": 0.058314890432486076
+            },
+            "utility": 0.5,
+            "property_aware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.3333333333333333,
+              "density": 0.08333333333333333,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_aware_mean": 0.2833333333333333,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.3333333333333333,
+              "density": 0.25,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_unaware_mean": 0.31666666666666665
+          },
+          {
+            "defense": "pca",
+            "strength": 32,
+            "detail": {
+              "components": 24
+            },
+            "utility": 0.5,
+            "property_aware": {
+              "num_nodes": 0.5,
+              "num_edges": 0.3333333333333333,
+              "density": 0.3333333333333333,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_aware_mean": 0.3833333333333333,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.3333333333333333,
+              "density": 0.25,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_unaware_mean": 0.31666666666666665
+          },
+          {
+            "defense": "pca",
+            "strength": 8,
+            "detail": {
+              "components": 8
+            },
+            "utility": 0.5,
+            "property_aware": {
+              "num_nodes": 0.4166666666666667,
+              "num_edges": 0.3333333333333333,
+              "density": 0.3333333333333333,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_aware_mean": 0.36666666666666664,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.3333333333333333,
+              "density": 0.25,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_unaware_mean": 0.31666666666666665
+          },
+          {
+            "defense": "quantize",
+            "strength": 4,
+            "detail": {
+              "bits": 4
+            },
+            "utility": 0.5,
+            "property_aware": {
+              "num_nodes": 0.5,
+              "num_edges": 0.3333333333333333,
+              "density": 0.3333333333333333,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_aware_mean": 0.3833333333333333,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.3333333333333333,
+              "density": 0.25,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_unaware_mean": 0.31666666666666665
+          },
+          {
+            "defense": "quantize",
+            "strength": 1,
+            "detail": {
+              "bits": 1
+            },
+            "utility": 0.5,
+            "property_aware": {
+              "num_nodes": 0.5,
+              "num_edges": 0.3333333333333333,
+              "density": 0.3333333333333333,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_aware_mean": 0.3833333333333333,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.3333333333333333,
+              "density": 0.6666666666666666,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_unaware_mean": 0.4
+          }
+        ],
+        "utility_budgets": {
+          "0.9": {
+            "defense": "gaussian",
+            "strength": 1.0,
+            "detail": {
+              "std": 0.058314890432486076
+            },
+            "utility": 0.5,
+            "property_aware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.3333333333333333,
+              "density": 0.08333333333333333,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_aware_mean": 0.2833333333333333,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.3333333333333333,
+              "density": 0.25,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_unaware_mean": 0.31666666666666665,
+            "budget": 0.9,
+            "utility_floor": 0.45
+          },
+          "0.8": {
+            "defense": "gaussian",
+            "strength": 1.0,
+            "detail": {
+              "std": 0.058314890432486076
+            },
+            "utility": 0.5,
+            "property_aware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.3333333333333333,
+              "density": 0.08333333333333333,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_aware_mean": 0.2833333333333333,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.3333333333333333,
+              "density": 0.25,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_unaware_mean": 0.31666666666666665,
+            "budget": 0.8,
+            "utility_floor": 0.4
+          }
+        },
+        "note": "Noise scales are not differential-privacy epsilons."
+      }
+    },
+    {
+      "dataset": "OVCAR-8H",
+      "model": "diff_pool",
+      "embedding_dim": 192,
+      "target_test_acc": 0.5,
+      "shadow_test_acc": 0.4583333333333333,
+      "use_shadow": true,
+      "num_train_attack": 12,
+      "num_test_attack": 12,
+      "property": {
+        "4": {
+          "num_classes": 4,
+          "accuracy": {
+            "num_nodes": 0.25,
+            "num_edges": 0.16666666666666666,
+            "density": 0.25,
+            "diameter": 0.3333333333333333,
+            "radius": 0.4166666666666667
+          },
+          "baseline": {
+            "num_nodes": {
+              "majority": 0.16666666666666666,
+              "repository_mean_bucket": 0.25,
+              "repository_mean_bucket_train_denominator": 0.25
+            },
+            "num_edges": {
+              "majority": 0.3333333333333333,
+              "repository_mean_bucket": 0.25,
+              "repository_mean_bucket_train_denominator": 0.25
+            },
+            "density": {
+              "majority": 0.16666666666666666,
+              "repository_mean_bucket": 0.25,
+              "repository_mean_bucket_train_denominator": 0.25
+            },
+            "diameter": {
+              "majority": 0.4166666666666667,
+              "repository_mean_bucket": 0.25,
+              "repository_mean_bucket_train_denominator": 0.25
+            },
+            "radius": {
+              "majority": 0.4166666666666667,
+              "repository_mean_bucket": 0.25,
+              "repository_mean_bucket_train_denominator": 0.25
+            }
+          },
+          "bins": {
+            "num_nodes": [
+              45.0,
+              52.0,
+              64.0
+            ],
+            "num_edges": [
+              49.0,
+              56.0,
+              65.0
+            ],
+            "density": [
+              0.033282130056323606,
+              0.042352941176470586,
+              0.05094130675526024
+            ],
+            "diameter": [
+              13.0,
+              14.0,
+              16.0
+            ],
+            "radius": [
+              7.0,
+              7.0,
+              8.0
+            ]
+          },
+          "properties": [
+            "num_nodes",
+            "num_edges",
+            "density",
+            "diameter",
+            "radius"
+          ]
+        }
+      },
+      "subgraph": {
+        "random_walk": {
+          "accuracy": 0.5,
+          "roc_auc": 0.513888888888889
+        }
+      },
+      "reconstruction": {
+        "skipped": true
+      },
+      "defense": {
+        "skipped": false,
+        "demo_bins": 4,
+        "clean_utility": 0.8333333333333334,
+        "clean_property": {
+          "num_nodes": 0.25,
+          "num_edges": 0.16666666666666666,
+          "density": 0.25,
+          "diameter": 0.3333333333333333,
+          "radius": 0.4166666666666667
+        },
+        "clean_property_mean": 0.2833333333333333,
+        "rows": [
+          {
+            "defense": "none",
+            "strength": 0.0,
+            "detail": {},
+            "utility": 0.8333333333333334,
+            "property_aware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.16666666666666666,
+              "density": 0.25,
+              "diameter": 0.3333333333333333,
+              "radius": 0.4166666666666667
+            },
+            "property_aware_mean": 0.2833333333333333,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.16666666666666666,
+              "density": 0.25,
+              "diameter": 0.3333333333333333,
+              "radius": 0.4166666666666667
+            },
+            "property_unaware_mean": 0.2833333333333333
+          },
+          {
+            "defense": "laplace_absolute",
+            "strength": 0.0,
+            "detail": {
+              "scale": 0.0
+            },
+            "utility": 0.8333333333333334,
+            "property_aware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.16666666666666666,
+              "density": 0.25,
+              "diameter": 0.3333333333333333,
+              "radius": 0.4166666666666667
+            },
+            "property_aware_mean": 0.2833333333333333,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.16666666666666666,
+              "density": 0.25,
+              "diameter": 0.3333333333333333,
+              "radius": 0.4166666666666667
+            },
+            "property_unaware_mean": 0.2833333333333333
+          },
+          {
+            "defense": "laplace_absolute",
+            "strength": 1.0,
+            "detail": {
+              "scale": 1.0
+            },
+            "utility": 0.5,
+            "property_aware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.3333333333333333,
+              "density": 0.3333333333333333,
+              "diameter": 0.4166666666666667,
+              "radius": 0.4166666666666667
+            },
+            "property_aware_mean": 0.35,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.16666666666666666,
+              "density": 0.25,
+              "diameter": 0.3333333333333333,
+              "radius": 0.4166666666666667
+            },
+            "property_unaware_mean": 0.2833333333333333
+          },
+          {
+            "defense": "laplace_absolute",
+            "strength": 5.0,
+            "detail": {
+              "scale": 5.0
+            },
+            "utility": 0.3333333333333333,
+            "property_aware": {
+              "num_nodes": 0.4166666666666667,
+              "num_edges": 0.16666666666666666,
+              "density": 0.3333333333333333,
+              "diameter": 0.25,
+              "radius": 0.5
+            },
+            "property_aware_mean": 0.33333333333333337,
+            "property_unaware": {
+              "num_nodes": 0.3333333333333333,
+              "num_edges": 0.16666666666666666,
+              "density": 0.25,
+              "diameter": 0.16666666666666666,
+              "radius": 0.5
+            },
+            "property_unaware_mean": 0.2833333333333333
+          },
+          {
+            "defense": "laplace_absolute",
+            "strength": 10.0,
+            "detail": {
+              "scale": 10.0
+            },
+            "utility": 0.25,
+            "property_aware": {
+              "num_nodes": 0.16666666666666666,
+              "num_edges": 0.16666666666666666,
+              "density": 0.16666666666666666,
+              "diameter": 0.25,
+              "radius": 0.16666666666666666
+            },
+            "property_aware_mean": 0.18333333333333332,
+            "property_unaware": {
+              "num_nodes": 0.16666666666666666,
+              "num_edges": 0.25,
+              "density": 0.25,
+              "diameter": 0.08333333333333333,
+              "radius": 0.4166666666666667
+            },
+            "property_unaware_mean": 0.23333333333333334
+          },
+          {
+            "defense": "laplace",
+            "strength": 0.5,
+            "detail": {
+              "scale": 1.956418200852524
+            },
+            "utility": 0.5,
+            "property_aware": {
+              "num_nodes": 0.08333333333333333,
+              "num_edges": 0.4166666666666667,
+              "density": 0.08333333333333333,
+              "diameter": 0.4166666666666667,
+              "radius": 0.4166666666666667
+            },
+            "property_aware_mean": 0.2833333333333333,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.16666666666666666,
+              "density": 0.25,
+              "diameter": 0.3333333333333333,
+              "radius": 0.4166666666666667
+            },
+            "property_unaware_mean": 0.2833333333333333
+          },
+          {
+            "defense": "gaussian",
+            "strength": 0.5,
+            "detail": {
+              "std": 1.956418200852524
+            },
+            "utility": 0.5833333333333334,
+            "property_aware": {
+              "num_nodes": 0.16666666666666666,
+              "num_edges": 0.25,
+              "density": 0.16666666666666666,
+              "diameter": 0.4166666666666667,
+              "radius": 0.4166666666666667
+            },
+            "property_aware_mean": 0.2833333333333333,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.16666666666666666,
+              "density": 0.25,
+              "diameter": 0.3333333333333333,
+              "radius": 0.4166666666666667
+            },
+            "property_unaware_mean": 0.2833333333333333
+          },
+          {
+            "defense": "laplace",
+            "strength": 1.0,
+            "detail": {
+              "scale": 3.912836401705048
+            },
+            "utility": 0.6666666666666666,
+            "property_aware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.08333333333333333,
+              "density": 0.16666666666666666,
+              "diameter": 0.3333333333333333,
+              "radius": 0.4166666666666667
+            },
+            "property_aware_mean": 0.25,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.08333333333333333,
+              "density": 0.25,
+              "diameter": 0.25,
+              "radius": 0.4166666666666667
+            },
+            "property_unaware_mean": 0.25
+          },
+          {
+            "defense": "gaussian",
+            "strength": 1.0,
+            "detail": {
+              "std": 3.912836401705048
+            },
+            "utility": 0.5833333333333334,
+            "property_aware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.08333333333333333,
+              "density": 0.08333333333333333,
+              "diameter": 0.3333333333333333,
+              "radius": 0.25
+            },
+            "property_aware_mean": 0.2,
+            "property_unaware": {
+              "num_nodes": 0.3333333333333333,
+              "num_edges": 0.25,
+              "density": 0.25,
+              "diameter": 0.3333333333333333,
+              "radius": 0.4166666666666667
+            },
+            "property_unaware_mean": 0.31666666666666665
+          },
+          {
+            "defense": "pca",
+            "strength": 32,
+            "detail": {
+              "components": 24
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.16666666666666666,
+              "density": 0.25,
+              "diameter": 0.3333333333333333,
+              "radius": 0.4166666666666667
+            },
+            "property_aware_mean": 0.2833333333333333,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.16666666666666666,
+              "density": 0.25,
+              "diameter": 0.3333333333333333,
+              "radius": 0.4166666666666667
+            },
+            "property_unaware_mean": 0.2833333333333333
+          },
+          {
+            "defense": "pca",
+            "strength": 8,
+            "detail": {
+              "components": 8
+            },
+            "utility": 0.8333333333333334,
+            "property_aware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.16666666666666666,
+              "density": 0.25,
+              "diameter": 0.3333333333333333,
+              "radius": 0.4166666666666667
+            },
+            "property_aware_mean": 0.2833333333333333,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.16666666666666666,
+              "density": 0.25,
+              "diameter": 0.3333333333333333,
+              "radius": 0.4166666666666667
+            },
+            "property_unaware_mean": 0.2833333333333333
+          },
+          {
+            "defense": "quantize",
+            "strength": 4,
+            "detail": {
+              "bits": 4
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.16666666666666666,
+              "num_edges": 0.25,
+              "density": 0.3333333333333333,
+              "diameter": 0.4166666666666667,
+              "radius": 0.4166666666666667
+            },
+            "property_aware_mean": 0.3166666666666667,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.16666666666666666,
+              "density": 0.25,
+              "diameter": 0.3333333333333333,
+              "radius": 0.4166666666666667
+            },
+            "property_unaware_mean": 0.2833333333333333
+          },
+          {
+            "defense": "quantize",
+            "strength": 1,
+            "detail": {
+              "bits": 1
+            },
+            "utility": 0.8333333333333334,
+            "property_aware": {
+              "num_nodes": 0.16666666666666666,
+              "num_edges": 0.25,
+              "density": 0.4166666666666667,
+              "diameter": 0.4166666666666667,
+              "radius": 0.4166666666666667
+            },
+            "property_aware_mean": 0.33333333333333337,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.16666666666666666,
+              "density": 0.25,
+              "diameter": 0.3333333333333333,
+              "radius": 0.4166666666666667
+            },
+            "property_unaware_mean": 0.2833333333333333
+          }
+        ],
+        "utility_budgets": {
+          "0.9": {
+            "defense": "laplace_absolute",
+            "strength": 0.0,
+            "detail": {
+              "scale": 0.0
+            },
+            "utility": 0.8333333333333334,
+            "property_aware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.16666666666666666,
+              "density": 0.25,
+              "diameter": 0.3333333333333333,
+              "radius": 0.4166666666666667
+            },
+            "property_aware_mean": 0.2833333333333333,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.16666666666666666,
+              "density": 0.25,
+              "diameter": 0.3333333333333333,
+              "radius": 0.4166666666666667
+            },
+            "property_unaware_mean": 0.2833333333333333,
+            "budget": 0.9,
+            "utility_floor": 0.75
+          },
+          "0.8": {
+            "defense": "laplace",
+            "strength": 1.0,
+            "detail": {
+              "scale": 3.912836401705048
+            },
+            "utility": 0.6666666666666666,
+            "property_aware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.08333333333333333,
+              "density": 0.16666666666666666,
+              "diameter": 0.3333333333333333,
+              "radius": 0.4166666666666667
+            },
+            "property_aware_mean": 0.25,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.08333333333333333,
+              "density": 0.25,
+              "diameter": 0.25,
+              "radius": 0.4166666666666667
+            },
+            "property_unaware_mean": 0.25,
+            "budget": 0.8,
+            "utility_floor": 0.6666666666666667
+          }
+        },
+        "note": "Noise scales are not differential-privacy epsilons."
+      }
+    },
+    {
+      "dataset": "OVCAR-8H",
+      "model": "mincut_pool",
+      "embedding_dim": 192,
+      "target_test_acc": 0.5,
+      "shadow_test_acc": 0.4583333333333333,
+      "use_shadow": true,
+      "num_train_attack": 12,
+      "num_test_attack": 12,
+      "property": {
+        "4": {
+          "num_classes": 4,
+          "accuracy": {
+            "num_nodes": 0.25,
+            "num_edges": 0.25,
+            "density": 0.16666666666666666,
+            "diameter": 0.4166666666666667,
+            "radius": 0.3333333333333333
+          },
+          "baseline": {
+            "num_nodes": {
+              "majority": 0.16666666666666666,
+              "repository_mean_bucket": 0.25,
+              "repository_mean_bucket_train_denominator": 0.25
+            },
+            "num_edges": {
+              "majority": 0.3333333333333333,
+              "repository_mean_bucket": 0.25,
+              "repository_mean_bucket_train_denominator": 0.25
+            },
+            "density": {
+              "majority": 0.16666666666666666,
+              "repository_mean_bucket": 0.25,
+              "repository_mean_bucket_train_denominator": 0.25
+            },
+            "diameter": {
+              "majority": 0.4166666666666667,
+              "repository_mean_bucket": 0.25,
+              "repository_mean_bucket_train_denominator": 0.25
+            },
+            "radius": {
+              "majority": 0.4166666666666667,
+              "repository_mean_bucket": 0.25,
+              "repository_mean_bucket_train_denominator": 0.25
+            }
+          },
+          "bins": {
+            "num_nodes": [
+              45.0,
+              52.0,
+              64.0
+            ],
+            "num_edges": [
+              49.0,
+              56.0,
+              65.0
+            ],
+            "density": [
+              0.033282130056323606,
+              0.042352941176470586,
+              0.05094130675526024
+            ],
+            "diameter": [
+              13.0,
+              14.0,
+              16.0
+            ],
+            "radius": [
+              7.0,
+              7.0,
+              8.0
+            ]
+          },
+          "properties": [
+            "num_nodes",
+            "num_edges",
+            "density",
+            "diameter",
+            "radius"
+          ]
+        }
+      },
+      "subgraph": {
+        "random_walk": {
+          "accuracy": 0.5,
+          "roc_auc": 0.4861111111111111
+        }
+      },
+      "reconstruction": {
+        "skipped": true
+      },
+      "defense": {
+        "skipped": false,
+        "demo_bins": 4,
+        "clean_utility": 0.75,
+        "clean_property": {
+          "num_nodes": 0.25,
+          "num_edges": 0.25,
+          "density": 0.16666666666666666,
+          "diameter": 0.4166666666666667,
+          "radius": 0.3333333333333333
+        },
+        "clean_property_mean": 0.2833333333333333,
+        "rows": [
+          {
+            "defense": "none",
+            "strength": 0.0,
+            "detail": {},
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.25,
+              "density": 0.16666666666666666,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_aware_mean": 0.2833333333333333,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.25,
+              "density": 0.16666666666666666,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_unaware_mean": 0.2833333333333333
+          },
+          {
+            "defense": "laplace_absolute",
+            "strength": 0.0,
+            "detail": {
+              "scale": 0.0
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.25,
+              "density": 0.16666666666666666,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_aware_mean": 0.2833333333333333,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.25,
+              "density": 0.16666666666666666,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_unaware_mean": 0.2833333333333333
+          },
+          {
+            "defense": "laplace_absolute",
+            "strength": 1.0,
+            "detail": {
+              "scale": 1.0
+            },
+            "utility": 0.3333333333333333,
+            "property_aware": {
+              "num_nodes": 0.16666666666666666,
+              "num_edges": 0.08333333333333333,
+              "density": 0.16666666666666666,
+              "diameter": 0.4166666666666667,
+              "radius": 0.5
+            },
+            "property_aware_mean": 0.26666666666666666,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.08333333333333333,
+              "density": 0.25,
+              "diameter": 0.4166666666666667,
+              "radius": 0.25
+            },
+            "property_unaware_mean": 0.25
+          },
+          {
+            "defense": "laplace_absolute",
+            "strength": 5.0,
+            "detail": {
+              "scale": 5.0
+            },
+            "utility": 0.16666666666666666,
+            "property_aware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.16666666666666666,
+              "density": 0.3333333333333333,
+              "diameter": 0.16666666666666666,
+              "radius": 0.3333333333333333
+            },
+            "property_aware_mean": 0.25,
+            "property_unaware": {
+              "num_nodes": 0.16666666666666666,
+              "num_edges": 0.25,
+              "density": 0.08333333333333333,
+              "diameter": 0.4166666666666667,
+              "radius": 0.5833333333333334
+            },
+            "property_unaware_mean": 0.3
+          },
+          {
+            "defense": "laplace_absolute",
+            "strength": 10.0,
+            "detail": {
+              "scale": 10.0
+            },
+            "utility": 0.25,
+            "property_aware": {
+              "num_nodes": 0.16666666666666666,
+              "num_edges": 0.16666666666666666,
+              "density": 0.16666666666666666,
+              "diameter": 0.25,
+              "radius": 0.16666666666666666
+            },
+            "property_aware_mean": 0.18333333333333332,
+            "property_unaware": {
+              "num_nodes": 0.4166666666666667,
+              "num_edges": 0.25,
+              "density": 0.4166666666666667,
+              "diameter": 0.3333333333333333,
+              "radius": 0.3333333333333333
+            },
+            "property_unaware_mean": 0.35
+          },
+          {
+            "defense": "laplace",
+            "strength": 0.5,
+            "detail": {
+              "scale": 0.164451926626567
+            },
+            "utility": 0.5,
+            "property_aware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.08333333333333333,
+              "density": 0.25,
+              "diameter": 0.4166666666666667,
+              "radius": 0.4166666666666667
+            },
+            "property_aware_mean": 0.2833333333333333,
+            "property_unaware": {
+              "num_nodes": 0.5,
+              "num_edges": 0.4166666666666667,
+              "density": 0.08333333333333333,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_unaware_mean": 0.35
+          },
+          {
+            "defense": "gaussian",
+            "strength": 0.5,
+            "detail": {
+              "std": 0.164451926626567
+            },
+            "utility": 0.6666666666666666,
+            "property_aware": {
+              "num_nodes": 0.3333333333333333,
+              "num_edges": 0.25,
+              "density": 0.16666666666666666,
+              "diameter": 0.4166666666666667,
+              "radius": 0.25
+            },
+            "property_aware_mean": 0.2833333333333333,
+            "property_unaware": {
+              "num_nodes": 0.4166666666666667,
+              "num_edges": 0.25,
+              "density": 0.16666666666666666,
+              "diameter": 0.4166666666666667,
+              "radius": 0.25
+            },
+            "property_unaware_mean": 0.3
+          },
+          {
+            "defense": "laplace",
+            "strength": 1.0,
+            "detail": {
+              "scale": 0.328903853253134
+            },
+            "utility": 0.6666666666666666,
+            "property_aware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.25,
+              "density": 0.25,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_aware_mean": 0.3,
+            "property_unaware": {
+              "num_nodes": 0.16666666666666666,
+              "num_edges": 0.16666666666666666,
+              "density": 0.25,
+              "diameter": 0.4166666666666667,
+              "radius": 0.16666666666666666
+            },
+            "property_unaware_mean": 0.23333333333333334
+          },
+          {
+            "defense": "gaussian",
+            "strength": 1.0,
+            "detail": {
+              "std": 0.328903853253134
+            },
+            "utility": 0.4166666666666667,
+            "property_aware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.25,
+              "density": 0.08333333333333333,
+              "diameter": 0.4166666666666667,
+              "radius": 0.4166666666666667
+            },
+            "property_aware_mean": 0.2833333333333333,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.25,
+              "density": 0.3333333333333333,
+              "diameter": 0.4166666666666667,
+              "radius": 0.4166666666666667
+            },
+            "property_unaware_mean": 0.33333333333333337
+          },
+          {
+            "defense": "pca",
+            "strength": 32,
+            "detail": {
+              "components": 24
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.25,
+              "density": 0.25,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_aware_mean": 0.3,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.25,
+              "density": 0.16666666666666666,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_unaware_mean": 0.2833333333333333
+          },
+          {
+            "defense": "pca",
+            "strength": 8,
+            "detail": {
+              "components": 8
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.25,
+              "density": 0.16666666666666666,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_aware_mean": 0.2833333333333333,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.25,
+              "density": 0.16666666666666666,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_unaware_mean": 0.2833333333333333
+          },
+          {
+            "defense": "quantize",
+            "strength": 4,
+            "detail": {
+              "bits": 4
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.25,
+              "density": 0.3333333333333333,
+              "diameter": 0.4166666666666667,
+              "radius": 0.4166666666666667
+            },
+            "property_aware_mean": 0.33333333333333337,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.25,
+              "density": 0.16666666666666666,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_unaware_mean": 0.2833333333333333
+          },
+          {
+            "defense": "quantize",
+            "strength": 1,
+            "detail": {
+              "bits": 1
+            },
+            "utility": 0.9166666666666666,
+            "property_aware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.25,
+              "density": 0.16666666666666666,
+              "diameter": 0.4166666666666667,
+              "radius": 0.4166666666666667
+            },
+            "property_aware_mean": 0.3,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.25,
+              "density": 0.16666666666666666,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_unaware_mean": 0.2833333333333333
+          }
+        ],
+        "utility_budgets": {
+          "0.9": {
+            "defense": "laplace_absolute",
+            "strength": 0.0,
+            "detail": {
+              "scale": 0.0
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.25,
+              "density": 0.16666666666666666,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_aware_mean": 0.2833333333333333,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.25,
+              "density": 0.16666666666666666,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_unaware_mean": 0.2833333333333333,
+            "budget": 0.9,
+            "utility_floor": 0.675
+          },
+          "0.8": {
+            "defense": "laplace_absolute",
+            "strength": 0.0,
+            "detail": {
+              "scale": 0.0
+            },
+            "utility": 0.75,
+            "property_aware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.25,
+              "density": 0.16666666666666666,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_aware_mean": 0.2833333333333333,
+            "property_unaware": {
+              "num_nodes": 0.25,
+              "num_edges": 0.25,
+              "density": 0.16666666666666666,
+              "diameter": 0.4166666666666667,
+              "radius": 0.3333333333333333
+            },
+            "property_unaware_mean": 0.2833333333333333,
+            "budget": 0.8,
+            "utility_floor": 0.6000000000000001
+          }
+        },
+        "note": "Noise scales are not differential-privacy epsilons."
+      }
+    }
+  ],
+  "privacy_note": "Defenses are heuristic embedding post-processing. They are not a differential-privacy guarantee."
+}
